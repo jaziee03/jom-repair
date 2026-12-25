@@ -213,39 +213,6 @@ const GM=new Map();
 function binaMotor(id,warna,q,o={}){const k=[id,warna,q,o.hanya||'',o.gr||0,o.tanpa?[...o.tanpa].join():'',o.dalam?[...o.dalam].join():''].join('|');let G=GM.get(k);if(!G){const b=new B(q),M=MOTOR[id];b.hanya=o.hanya;b.tanpa=o.tanpa&&new Set(o.tanpa);b.dalam=o.dalam&&new Set(o.dalam);b.gr=o.gr||0;RANGKA[M.rangka](b,id,M,warna);G=b.build();G.T=b.T;GM.set(k,G);if(GM.size>150)GM.delete(GM.keys().next().value)}return G}
 const geoMotor=(id,w,q=.5)=>binaMotor(id,w,q);
 /* motor untuk jalan: badan + dua roda yang boleh pusing */
-function buatMotor(id,w){const q=.42,g=new T3.Group(),bd=new T3.Mesh(binaMotor(id,w,q,{tanpa:['rodaD','rodaB']}),BAHAN);bd.castShadow=true;g.add(bd);g.userData.roda=[];for(const t of['rodaD','rodaB']){const G=binaMotor(id,w,q,{hanya:t}),p=G.T[t],h=new T3.Group(),m=new T3.Mesh(G,BAHAN);m.castShadow=true;h.position.copy(p);m.position.copy(p).negate();h.add(m);g.add(h);g.userData.roda.push([h,p.R])}g.userData.id=id;return g}
+function buatMotor(id,w){const q=.42,g=new T3.Group(),bd=new T3.Mesh(binaMotor(id,w,q,{tanpa:['rodaD','rodaB']}),BAHAN);bd.castShadow=true;g.add(bd);g.userData.roda=[];for(const t of['rodaD','rodaB']){const G=binaMotor(id,w,q,{hanya:t}),p=G.T[t],h=new T3.Group(),m=new T3.Mesh(G,BAHAN);m.castShadow=true;h.position.copy(p);m.position.copy(p).negate();h.add(m);g.add(h);g.userData.roda.push([h,p.R])}g.userData.id=id;const by=bayang(2.15,.85,.7);g.add(by);return g}
 function putarRoda(g,d){for(const[h,R]of g.userData.roda)h.rotation.z-=d/R}
 
-/* ---------- ORANG: badan, kepala, tangan dan kaki berasingan supaya boleh bergerak ---------- */
-const GO=new Map();
-function geoO(k,f){let G=GO.get(k);if(!G){const b=new B(.75);f(b);G=b.build();GO.set(k,G)}return G}
-function kepalaO(b,o,helmet){const kul=o.k,top=o.t;b.sil(.045,.052,.1,kul,'d',[0,-.09,0],null,14);b.bola(.105,kul,'d',[.004,.055,0],[1,1.2,.88],26);b.bola(.07,kul,'d',[.022,-.018,0],[1,.8,.95],20);
- for(const s of[-1,1]){b.bola(.0145,'#f4f1ec','g',[.092,.066,s*.036],[.6,.8,1],10);b.bola(.0085,'#1b1412','g',[.1005,.066,s*.036],null,8);b.kotak(.01,.008,.032,'#241813','d',[.1,.093,s*.037],[s*.12,0,0]);b.bola(.022,kul,'d',[.0,.045,s*.092],[.6,1,.35],10)}b.bola(.0165,kul,'d',[.108,.035,0],[.9,1.2,.9],10);b.kotak(.01,.008,.042,'#8c4a3f','d',[.095,-.002,0]);
- const h=o.h||'#f1f2f4';if(helmet){b.bola(.147,h,'g',[-.012,.075,0],[1.08,1,1],30);b.plat([[-.1,-.045],[.1,-.045],[.112,.045],[-.112,.045]],.03,'#1c262e','g',[.125,.075,0],[0,PI/2,.1],{b:.01,l:0});b.kotak(.05,.035,.19,h,'g',[.108,-.02,0]);b.kotak(.02,.012,.294,'#c8242c','g',[-.02,.16,0])}
- else if(top==='tudung'){b.bola(.127,o.c,'d',[-.02,.06,0],[1,1.13,1.02],26);b.larik([[.1,.02],[.12,-.06],[.19,-.17],[.175,-.2]],o.c,'d',[-.015,0,0],null,26)}
- else if(top==='songkok'){b.bola(.108,'#1b1718','d',[-.012,.075,0],[1,1.02,.93],20);b.sil(.1,.108,.09,'#141416','d',[-.004,.155,0],null,26)}
- else if(top==='topi'){b.bola(.112,o.c,'d',[-.004,.085,0],[1.02,.98,.95],22);b.plat([[-.06,0],[-.05,.09],[0,.115],[.05,.09],[.06,0]],.012,o.c,'d',[.075,.105,0],[-PI/2,0,-PI/2-.0],{b:.004,l:1})}
- else{b.bola(.1105,o.c||'#1b1718','d',[-.018,.08,0],[1,1.06,.95],22);b.bola(.06,o.c||'#1b1718','d',[.05,.135,0],[1,.45,1.3],14)}}
-function badanO(b,o){const c=o.b,s=o.s;b.larik([[0,-.02],[.13,-.02],[.142,.05],[.135,.16],[.145,.3],[.165,.42],[.16,.5],[.12,.565],[.055,.6],[0,.605]],c,'d',null,null,28);b.bola(.155,c,'d',[0,.47,0],[.72,.62,1.25],24);b.larik([[.135,-.06],[.142,0],[.138,.02],[0,.02]],s,'d',null,null,24);b.kotak(.012,.02,.29,'#17181b','d',[.0,-.01,0]);b.donat(.056,.012,c,'d',[.004,.585,0],[PI/2,0,0],22,6);if(o.kot)for(let i=0;i<4;i++)b.sil(.006,.006,.006,'#eee','g',[.15,.1+i*.1,0],[0,0,PI/2],8);
- if(o.ap){b.plat([[-.12,-.18],[.12,-.18],[.13,.2],[.07,.42],[-.07,.42],[-.13,.2]],.012,o.ap,'d',[.158,0,0],[0,PI/2,0],{b:.004});b.kotak(.012,.09,.15,o.ap,'d',[.168,.06,0]);b.paip([[.15,.42,.07],[.06,.6,.07],[-.05,.6,0],[.06,.6,-.07],[.15,.42,-.07]],.008,o.ap,'d',18,6)}}
-function tanganO(b,o,s){b.bola(.054,o.b,'d',[0,-.004,0],[1,1,.9],18);b.sil(.0525,.045,.24,o.b,'d',[0,-.12,0],null,16);if(!o.pj)b.sil(.046,.047,.02,o.b,'d',[0,-.235,0],null,16)}
-function lenganO(b,o){b.bola(.042,o.pj?o.b:o.k,'d',null,null,14);b.sil(.041,.031,.22,o.pj?o.b:o.k,'d',[0,-.11,0],null,16);b.bola(.036,o.k,'d',[.004,-.25,0],[.75,1.15,.62],14);b.bola(.013,o.k,'d',[.03,-.235,0],[.8,1.6,.8],8)}
-function pehaO(b,o){b.bola(.08,o.s,'d',null,[1,1,.95],16);b.sil(.078,.06,.38,o.s,'d',[0,-.19,0],null,18)}
-function betisO(b,o){b.bola(.06,o.s,'d',null,null,14);b.sil(.06,.05,.36,o.s,'d',[0,-.18,0],null,18);const c=o.kasut||'#26272b';b.plat([[-.07,0],[.13,0],[.145,.03],[.09,.055],[.02,.085],[-.06,.085]],.082,c,'d',[0,-.425,0],null,{b:.018,l:1});b.kotak(.215,.018,.088,'#e7e5df','d',[.034,-.428,0])}
-function buatOrang(o,duduk,helmet){const K=JSON.stringify(o)+(helmet||duduk?'h':''),g=new T3.Group(),U=g.userData={f:0},mk=(n,f,p,ind=g)=>{const h=new T3.Group();h.position.set(...p);const m=new T3.Mesh(geoO(n+K,f),BAHAN);m.castShadow=true;h.add(m);ind.add(h);return h};
- U.b=mk('b',b=>badanO(b,o),[0,.86,0]);U.k=mk('k',b=>kepalaO(b,o,helmet||duduk),[.01,.71,0],U.b);U.t=[1,-1].map(s=>{const t=mk('t'+s,b=>tanganO(b,o,s),[0,.49,s*.18],U.b);t.userData.l=mk('l',b=>lenganO(b,o),[0,-.235,0],t);return t});U.p=[1,-1].map(s=>{const p=mk('p',b=>pehaO(b,o),[0,.86,s*.078]);p.userData.l=mk('q',b=>betisO(b,o),[0,-.38,0],p);return p});
- if(duduk)gaya(g,'tunggang');else gaya(g,'diam',0);return g}
-/* gaya badan: z positif = hayun ke depan */
-function gaya(g,n,t=0){const U=g.userData,[a,c]=U.t,[p,q]=U.p,B=U.b,s=Math.sin(t),k=Math.cos(t);const S=(o,z,l,x=0)=>{o.rotation.z=z;o.rotation.x=x;o.userData.l.rotation.z=l};B.position.y=.86;B.rotation.set(0,0,0);U.k.rotation.set(0,0,0);p.position.y=q.position.y=.86;
- if(n==='jalan'){S(p,s*.55,-Math.max(0,-k)*.9-.06);S(q,-s*.55,-Math.max(0,k)*.9-.06);S(a,-s*.5,.35,-.06);S(c,s*.5,.35,.06);B.position.y=.86+Math.abs(k)*.018;B.rotation.z=-.05}
- else if(n==='tunggang'){for(const[o,z]of[[p,1],[q,-1]]){S(o,1.28,-1.5,-z*.14)}for(const[o,z]of[[a,1],[c,-1]])S(o,.78,.5,-z*.12);B.rotation.z=-.16;U.k.rotation.z=.12}
- else if(n==='kerja'){for(const o of[p,q])S(o,1.55,-2.2);B.position.y=.52;p.position.y=q.position.y=.52;B.rotation.z=-.42;S(a,.95+s*.18,.5+k*.25,-.1);S(c,.8-s*.12,.55,.1);U.k.rotation.z=-.1}
- else if(n==='ambil'){S(p,0,0);S(q,0,0);S(a,1.5+s*.35,.5);S(c,1.4-s*.35,.5);B.rotation.z=.0}
- else if(n==='bawa'){S(p,s*.5,-Math.max(0,-k)*.8);S(q,-s*.5,-Math.max(0,k)*.8);S(a,.55,1.05,.1);S(c,.55,1.05,-.1);B.position.y=.86+Math.abs(k)*.018}
- else if(n==='tolak'){S(p,s*.5,-Math.max(0,-k)*.85-.06);S(q,-s*.5,-Math.max(0,k)*.85-.06);S(a,1.05,.32,.1);S(c,1.05,.32,-.1);B.position.y=.85+Math.abs(k)*.018;B.rotation.z=-.22}
- else if(n==='kerjaT'){S(p,.1,-.08);S(q,-.1,-.05);S(a,1.38+s*.2,.42+k*.2,-.08);S(c,1.24-s*.12,.5,.1);B.rotation.z=-.12;U.k.rotation.z=-.16}
- else if(n==='sapu'){S(p,.12,-.1);S(q,-.12,-.05);B.rotation.y=s*.28;B.rotation.z=-.16;S(a,.7,.6,-.12);S(c,.95,.35,.14)}
- else{S(p,.02,-.02);S(q,-.02,-.02);const w=Math.sin(t*.4)*.02;S(a,.04+w,.22,-.07);S(c,.04-w,.22,.07);B.position.y=.86+Math.sin(t*.35)*.004;U.k.rotation.y=Math.sin(t*.13)*.3}}
-const WATAK=[{k:'#a9714b',b:'#2b6cb8',s:'#27303f',t:'rambut'},{k:'#c68e62',b:'#d8d9d2',s:'#4a4f57',t:'songkok',kot:1},{k:'#b98058',b:'#9c3350',s:'#2c2c33',t:'tudung',c:'#d9a9b6',pj:1},{k:'#e2b48b',b:'#2f3136',s:'#5b6b86',t:'rambut'},{k:'#7a4c31',b:'#c4752a',s:'#2b2e35',t:'rambut',c:'#120f10',kot:1},{k:'#c08a5f',b:'#3a7a58',s:'#38424f',t:'topi',c:'#a81d25'},{k:'#b67d53',b:'#5f4a8c',s:'#2c2c33',t:'tudung',c:'#2f3b6b',pj:1},{k:'#d7a277',b:'#a62c2a',s:'#22252b',t:'topi',c:'#22252b'},{k:'#8d5a3a',b:'#d8d0ba',s:'#54483d',t:'rambut',c:'#8f8f8f',kot:1}];
-const KAU_O={k:'#b57f56',b:'#27477c',s:'#27477c',t:'topi',c:'#b3171f',pj:1};
-const bajuPekerja=p=>({...p.o,b:{jual:'#b8222a',mek:'#3b3f46',stor:'#1d6a4a'}[p.r],...(p.r==='jual'?{ap:'#ece9df'}:{}),...(p.r==='mek'?{pj:1}:{})});

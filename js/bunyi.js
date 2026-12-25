@@ -1,9 +1,10 @@
-/* BUNYI: enjin motor ialah rakaman simulasi (folder bunyi/), yang lain dihasilkan terus dengan Web Audio.
+/* BUNYI: enjin dibina dari rakaman motor sebenar dan alat dari rakaman bebas guna (folder bunyi/, sumber dalam LESEN.txt).
+   Suasana dan ganti sementara dihasilkan terus dengan Web Audio.
    SFX = bunyi kerja, SUASANA = bunyi tempat (kampung, bangsal, kedai, pasaraya) */
 let AC=null,OUT=null,SFXG,AMB,BIS,JLN;
 const NB={};
 function audio(){if(AC)return AC;try{AC=new(window.AudioContext||webkitAudioContext)()}catch(e){return null}
- OUT=AC.createDynamicsCompressor();OUT.threshold.value=-14;OUT.ratio.value=5;OUT.connect(AC.destination);SFXG=AC.createGain();AMB=AC.createGain();SFXG.connect(OUT);AMB.connect(OUT);/* semua enjin di jalan lalu sini, disenyapkan bila skrin lain dibuka */JLN=AC.createGain();JLN.connect(SFXG);kuat();setTimeout(muatSemuaEnjin,60);
+ OUT=AC.createDynamicsCompressor();OUT.threshold.value=-14;OUT.ratio.value=5;OUT.connect(AC.destination);SFXG=AC.createGain();AMB=AC.createGain();SFXG.connect(OUT);AMB.connect(OUT);/* semua enjin di jalan lalu sini, disenyapkan bila skrin lain dibuka */JLN=AC.createGain();JLN.connect(SFXG);kuat();setTimeout(muatSemuaEnjin,60);muatAlat();
  const n=AC.sampleRate*3,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;BIS=b;return AC}
 function kuat(){if(!AC)return;SFXG.gain.setTargetAtTime(G.bunyi?.9:0,AC.currentTime,.05);AMB.gain.setTargetAtTime(G.suasana?.55:0,AC.currentTime,.3)}
 const tapis=(ty,f,q=1)=>{const x=AC.createBiquadFilter();x.type=ty;x.frequency.value=f;x.Q.value=q;return x},gan=(v,k)=>{const g=AC.createGain();g.gain.value=v;if(k)g.connect(k);return g};
@@ -45,16 +46,25 @@ const SFX={
  letup(){desis(0,.03,.26,900,.8,'lowpass');desis(0,.045,.1,2400,1);nada(120,0,.05,'triangle',.12,60)},
  loceng(){nada(988,0,.9,'sine',.05);nada(784,.35,1.1,'sine',.05)},
 };
+/* ---------- rakaman alat (bunyi/alat.mp3): setiap bunyi ada beberapa versi supaya tak kedengaran berulang ---------- */
+const ALB={"ratchet":[[0.0454,0.124],[0.2098,0.13],[0.3801,0.114],[0.5345,0.089],[0.6646,0.124],[0.829,0.084],[0.9535,0.093],[1.0868,0.084],[1.2113,0.094]],"driver":[[1.3457,0.256],[1.6422,0.226],[1.9094,0.216],[2.1659,0.223],[2.4297,0.186],[2.657,0.176]],"impak":[[2.8735,0.13],[3.0443,0.13],[3.2151,0.13],[3.3859,0.13],[3.5568,0.13]],"klang":[[3.7276,0.177],[3.9454,0.122],[4.1084,0.163]],"letak":[[4.3125,0.149],[4.5024,0.132],[4.6755,0.144]],"ngam":[[4.8605,0.095],[4.9963,0.341]],"tork":[[5.3777,0.164],[5.5827,0.148]],"skru":[[5.771,0.348],[6.1599,0.348],[6.5492,0.34]],"getah":[[6.9304,0.169],[7.1405,0.179],[7.36,0.267]],"plastik":[[7.6679,0.276],[7.9846,0.308]],"rantai":[[8.3339,0.546],[8.9209,0.326],[9.2874,0.292]],"tayar":[[9.6205,0.247],[9.9086,0.278]],"spring":[[10.2272,0.327],[10.5951,0.261]],"hembus":[[10.8964,0.776],[11.7136,0.8]],"suis":[[12.5549,0.067],[12.6628,0.075]],"hon":[[12.779,0.75]],"kotak":[[13.5699,0.648],[14.259,0.16]],"kertas":[[14.4596,0.118],[14.6183,0.354],[15.013,0.2]],"duit":[[15.2538,0.784]],"syiling":[[16.0788,0.572]],"umpil":[[16.6918,0.165],[16.898,0.266]],"pamt":[[17.2051,0.42]],"kaki":[[17.6659,0.046],[17.7529,0.049],[17.8431,0.048],[17.9324,0.046]]},ALG={"angin":[18.079,1.25],"gun":[19.4899,1.25],"tuang":[20.9007,2.2],"titis":[23.2615,3.6]};
+let ABf=null,ABm=0;const ALk={};
+function muatAlat(){if(ABf||ABm||!AC)return;ABm=1;fetch('bunyi/alat.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>{const p=AC.decodeAudioData(b,y,n);p?.catch?.(n)})).then(b=>ABf=b).catch(()=>setTimeout(()=>ABm=0,20000))}
+/* n nama, v kuat, k kelajuan, j beza nada rawak. Pulang false kalau rakaman belum siap */
+function rkm(n,v=1,k=1,j=.05,a=0){if(!ABf||!ALB[n])return false;const L=ALB[n];let i=Math.floor(Math.random()*L.length);if(L.length>1&&i===ALk[n])i=(i+1)%L.length;ALk[n]=i;const s=AC.createBufferSource();s.buffer=ABf;s.playbackRate.value=k*(1+(Math.random()*2-1)*j);s.connect(gan(v,SFXG));s.start(AC.currentTime+a,L[i][0],L[i][1]);return true}
+const RKM={ratchet:()=>rkm('ratchet',.55,.92),impak:()=>rkm('impak',.6,1,.04),driver:()=>rkm('driver',1),klang:()=>rkm('klang',.6),letak:()=>rkm('letak',.8),ngam:()=>rkm('ngam',.85),tork:()=>rkm('tork',.8),skrujatuh:()=>rkm('skru',.8),getah:()=>rkm('getah',1),plastik:()=>rkm('plastik',.8),rantai:()=>rkm('rantai',.8),tayar:()=>rkm('tayar',.9),spring:()=>rkm('spring',.7,.8),angin:()=>rkm('hembus',.8),lampu:()=>rkm('suis',.9),hon:()=>rkm('hon',.7,1.12,.01),kertas:()=>rkm('kertas',.9),kotak:()=>rkm('kotak',.9),umpil:()=>rkm('umpil',1),pamt:()=>rkm('pamt',.9),duit:()=>rkm('duit',.6,1,.02)};
 const diamKan=()=>document.hidden||rehat;
 /* keadaan semasa tentukan apa yang patut berbunyi. Dipanggil setiap bingkai, jadi tiada bunyi yang tertinggal */
 let jlnKini=-1;const HID=new Set();
 function jagaBunyi(){if(!AC)return;const v=modal||jeda?0:1;if(v!==jlnKini){jlnKini=v;JLN.gain.cancelScheduledValues(AC.currentTime);JLN.gain.setTargetAtTime(v,AC.currentTime,v?.25:.06)}if(!BK||!BK.S[BK.lk])for(const n in LG)hentiGelung(n);for(const e of HID)if(e.tuan&&!e.tuan())e.mati(.05)}
 function hentiSemua(){for(const n in LG)hentiGelung(n);if(BK){BK.tahan=0;BK.ps=0}}
-function bunyi(n){if(!G.bunyi||diamKan()||!audio())return;if(AC.state!=='running')AC.resume();try{(SFX[n]||SFX.klik)()}catch(e){}}
+function bunyi(n){if(!G.bunyi||diamKan()||!audio())return;if(AC.state!=='running')AC.resume();try{if(!(RKM[n]&&RKM[n]()))(SFX[n]||SFX.klik)()}catch(e){}}
 
 /* ---------- bunyi berterusan: gelung(n) mula, hentiGelung(n) tamat ---------- */
 const LG={};
 function gelungB(n){if(!G.bunyi||diamKan()||!audio()||LG[n])return LG[n];const t=AC.currentTime,g=gan(0,SFXG),N=[];const bis=(ty,f,q,v)=>{const s=AC.createBufferSource(),x=tapis(ty,f,q),h=gan(v,g);s.buffer=BIS;s.loop=true;s.connect(x).connect(h);s.start(t,Math.random()*2);N.push(s);return[x,h]},lfo=(f,a,p)=>{const o=AC.createOscillator(),h=gan(a);o.frequency.value=f;o.connect(h).connect(p);o.start();N.push(o)};
+ if(ABf&&ALG[n]){const s=AC.createBufferSource(),[a,l]=ALG[n];s.buffer=ABf;s.loop=true;s.loopStart=a;s.loopEnd=a+l;s.connect(g);s.start(t,a+Math.random()*l*.8);N.push(s);g.gain.setTargetAtTime({angin:1.5,gun:1.6,tuang:1.7,titis:1.8}[n]||1,t,n==='gun'?.02:.04);return LG[n]={g,N}}
+ if(n==='gun'){bis('bandpass',900,1.2,.12);const o=AC.createOscillator(),k=gan(.05,g);o.type='triangle';o.frequency.value=176;o.connect(k);o.start();N.push(o)}
  if(n==='titis'){const[x]=bis('bandpass',620,3,.5);lfo(9,260,x.frequency);lfo(2.3,140,x.frequency);bis('bandpass',1900,2,.08)}
  if(n==='tuang'){const[x]=bis('bandpass',420,5,.55);lfo(5.2,190,x.frequency);lfo(13,90,x.frequency);bis('highpass',3000,1,.02)}
  if(n==='pam'){const[x,h]=bis('bandpass',1300,.8,.22);lfo(7,.16,h.gain);const o=AC.createOscillator(),k=gan(.09,g);o.type='sawtooth';o.frequency.value=62;o.connect(tapis('lowpass',260)).connect(k);o.start();N.push(o)}
@@ -68,7 +78,7 @@ const JE={kecil:{f:19,b:150,r:.30,v:1},skuter:{f:22,b:120,r:.34,v:.8},sport:{f:2
 function bufEnjin(j){if(NB[j])return NB[j];const e=JE[j],sr=AC.sampleRate,P=Math.floor(sr/e.f),K=16,n=P*K,b=AC.createBuffer(1,n,sr),d=b.getChannelData(0);let lp=0;for(let k=0;k<K;k++){const v=.82+Math.random()*.3,o=Math.floor(P*k+Math.random()*P*.03);for(let i=0;i<P*1.8;i++){const t=i/sr,x=Math.exp(-t*(j==='dua'?58:34)),y=(Math.sin(t*TAU*e.b*(1-t*2))*.8+Math.sin(t*TAU*e.b*2.6)*.32+(Math.random()*2-1)*e.r*Math.exp(-t*90))*x*v;d[(o+i)%n]+=y}}let m=0;for(let i=0;i<n;i++){lp+=(d[i]-lp)*.42;d[i]=lp;m=Math.max(m,Math.abs(lp))}for(let i=0;i<n;i++)d[i]=Math.tanh(d[i]/m*1.5)*.7;return NB[j]=b}
 /* cipta enjin hidup: {rpm(x), vol(x), mati()} */
 /* rakaman tiap enjin: i rpm melahu, m hidupkan enjin [mula,lama], g ram minyak, l gelung [rpm,mula,lama] */
-const REKOD={"kecil":{"i":1450,"m":[0.06,2.97],"g":[3.09,3.3],"l":[[1450,6.53,1.90345],[2538,8.70345,1.18227],[4205,10.15571,1.17003],[6525,11.59575,1.15862]]},"laju":{"i":1550,"m":[0.06,2.57],"g":[2.69,3.3],"l":[[1550,6.13,1.93549],[2712,8.33549,1.15023],[4495,9.75571,1.17464],[6975,11.20035,1.15269]]},"skuter":{"i":1700,"m":[0.06,2.57],"g":[2.69,3.3],"l":[[1700,6.13,1.90588],[2975,8.30588,1.16975],[4930,9.74563,1.16836],[7650,11.18399,1.16078]]},"dua":{"i":1500,"m":[0.06,2.97],"g":[3.09,3.3],"l":[[1500,6.53,1.92],[2625,8.72,1.16571],[4350,10.15571,1.15862],[7500,11.58433,1.152]]},"sport":{"i":1500,"m":[0.06,2.57],"g":[2.69,3.3],"l":[[1500,6.13,1.92],[2625,8.32,1.18857],[4350,9.77857,1.15862],[7500,11.20719,1.152]]},"besar":{"i":1100,"m":[0.06,2.67],"g":[2.79,3.3],"l":[[1100,6.23,1.96364],[1925,8.46364,1.18441],[3190,9.91805,1.16615],[4950,11.3542,1.16364]]},"kembar":{"i":1650,"m":[0.06,2.67],"g":[2.79,3.3],"l":[[1650,6.23,1.96364],[2888,8.46364,1.16364],[4785,9.89728,1.15361],[8250,11.32088,1.16364]]}};
+const REKOD={"kecil":{"i":1450,"m":[0.06,2.62],"g":[2.74,3.3],"l":[[1450,6.18,1.90345],[2538,8.31345,1.18224],[4205,9.72569,1.17002],[6525,11.12571,1.17701]]},"laju":{"i":1550,"m":[0.06,2.62],"g":[2.74,3.3],"l":[[1550,6.18,1.93546],[2712,8.34546,1.15023],[4495,9.72569,1.17463],[6975,11.13032,1.16989]]},"skuter":{"i":1700,"m":[0.06,2.62],"g":[2.74,3.3],"l":[[1700,6.18,1.90587],[2975,8.31587,1.16973],[4930,9.7156,1.16834],[7650,11.11395,1.17646]]},"dua":{"i":1500,"m":[0.06,2.62],"g":[2.74,3.3],"l":[[1500,6.18,1.92],[2625,8.33,1.18857],[4350,9.74857,1.15862],[7500,11.13719,1.16798]]},"sport":{"i":1500,"m":[0.06,2.62],"g":[2.74,3.3],"l":[[1500,6.18,1.92],[2625,8.33,1.18857],[4350,9.74857,1.15862],[7500,11.13719,1.16798]]},"besar":{"i":1100,"m":[0.06,2.78],"g":[2.9,3.3],"l":[[1100,6.34,1.85454],[1925,8.42454,1.1844],[3190,9.83893,1.16612],[4950,11.23506,1.16363]]},"kembar":{"i":1650,"m":[0.06,2.62],"g":[2.74,3.3],"l":[[1650,6.18,1.89091],[2888,8.30091,1.16363],[4785,9.69454,1.17866],[8250,11.1032,1.16363]]}};
 const RB={},RM={};
 function muatEnjin(j){if(RB[j]||RM[j]||!AC||!REKOD[j])return;RM[j]=1;fetch('bunyi/'+j+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>{const p=AC.decodeAudioData(b,y,n);p?.catch?.(n)})).then(b=>RB[j]=b).catch(()=>{setTimeout(()=>delete RM[j],20000)})}
 function muatSemuaEnjin(){const k=new Set(motorBuka(Math.min(5,G.lv+1)).map(m=>MOTOR[m].enjin));[...k].forEach((j,i)=>setTimeout(()=>muatEnjin(j),i*250))}
@@ -83,7 +93,8 @@ function enjinRakaman(j,v,out){const R=REKOD[j],g=gan(0,out||SFXG),t=AC.currentT
 /* ganti sementara fail belum siap dimuat */
 const SAMA={laju:'kecil',kembar:'besar'};
 function enjinSintetik(j0,v,out){const j=SAMA[j0]||j0,s=AC.createBufferSource(),f=tapis('lowpass',1500,.6),g=gan(0,out||SFXG);s.buffer=bufEnjin(j);s.loop=true;s.connect(f).connect(g);s.start(0,Math.random()*.5);const V=JE[j].v;g.gain.setTargetAtTime(v*V,AC.currentTime,.06);return{rpm(x,k=.09){s.playbackRate.setTargetAtTime(x,AC.currentTime,k);f.frequency.setTargetAtTime(900+x*900,AC.currentTime,k)},vol(x,k=.1){g.gain.setTargetAtTime(x*V,AC.currentTime,k)},mati(k=.12){g.gain.setTargetAtTime(0,AC.currentTime,k);try{s.stop(AC.currentTime+k*6)}catch(e){}}}}
-function starter(v=1){if(!G.bunyi||!audio())return;for(let i=0;i<7;i++){nada(210+i%2*36,i*.075,.075,'sawtooth',.05*v,170);desis(i*.075,.05,.07*v,1500,2)}}
+/* ganti kalau rakaman enjin belum siap: enjin dipusing perlahan, bunyi rendah */
+function starter(v=1){if(!G.bunyi||!audio())return;for(let i=0;i<4;i++){nada(92-i*2,i*.14,.11,'triangle',.12*v,64);desis(i*.14,.09,.05*v,420,1,'lowpass')}}
 
 /* ---------- suasana ---------- */
 let SU=null,suT=0,suN={};
@@ -109,7 +120,7 @@ function mulaSuasana(){if(diamKan()||!audio())return;if(AC.state!=='running')AC.
 function hentiSuasana(){if(!SU)return;for(const o of SU.N)try{o.stop()}catch(e){}SU=null}
 function suasana(dt){if(!SU||!G.suasana||AC.state!=='running')return;const lv=G.lv,j=G.jam,hj=SU.hj;const kira=(k,a,b,f)=>{if((suN[k]-=dt)<=0){suN[k]=a+Math.random()*(b-a);f()}};
  if(!hj&&j<.85)kira('b',lv<3?1.4:4,lv<3?5:14,burung);if(!hj&&lv<4&&j<.8)kira('m',8,22,merbok);if(!hj&&lv<3&&j<.3)kira('a',9,26,ayam);if(j>.72&&lv<4)kira('c',.9,1.8,cengkerik);kira('l',lv<3?11:5,lv<3?24:12,lalu);if(lv===5)kira('p',22,45,()=>{if(G.bunyi)[988,784].forEach((f,i)=>nada(f,i*.4,1,'sine',.03,null,AMB))});
- if((punya('radio')||lv===5)&&(G.rd||0)<3&&AC.currentTime>suN.rt-.3){const t=Math.max(AC.currentTime+.05,suN.rt||0);radio(lv===5?.55:.8,t);suN.rt=t+8*(SALURAN[G.rd]||SALURAN[0]).bt}}
+ if(punya('radio')&&(G.rv??.6)>0&&(G.rd||0)<3&&AC.currentTime>suN.rt-.3){const t=Math.max(AC.currentTime+.05,suN.rt||0);radio((lv===5?.55:.8)*(G.rv??.6)/.6,t);suN.rt=t+8*(SALURAN[G.rd]||SALURAN[0]).bt}}
 /* tab disorok, telefon dikunci, atau rehat: semua bunyi berhenti. Balik semula: sambung */
 function segarAudio(){if(!AC)return;if(diamKan()){hentiSemua();AC.suspend()}else if(!$('muka')||$('muka').hidden)AC.resume();RAD.segerak()}
 document.addEventListener('visibilitychange',segarAudio);addEventListener('pagehide',()=>{hentiSemua();AC?.suspend();RAD.henti()});addEventListener('blur',hentiSemua);

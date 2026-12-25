@@ -189,15 +189,15 @@ const NAIK=[
 /* Pekerja: r = tugas, g = gaji sehari, s = kelajuan asas */
 const TUGAS={jual:['Jurujual','Layan pelanggan, tolong baiki bila lapang'],mek:['Mekanik','Baiki motor pelanggan paling laju'],stor:['Budak stor','Ganti stok yang terjual tanpa habiskan simpanan kau']};
 const PEKERJA=[
- {id:'din',n:'Din',r:'jual',g:16,s:1,o:{k:'#c08a5f',s:'#26282d',t:'rambut'}},
- {id:'syafiq',n:'Syafiq',r:'mek',g:20,s:1,o:{k:'#a9714b',s:'#3b3f46',t:'topi',c:'#e0a51f'}},
- {id:'aman',n:'Aman',r:'stor',g:14,s:1,o:{k:'#8d5a3a',s:'#38424f',t:'rambut'}},
- {id:'ina',n:'Ina',r:'jual',g:26,s:1.3,o:{k:'#b98058',s:'#2c2c33',t:'tudung',c:'#1b5fae',pj:1}},
- {id:'lim',n:'Lim',r:'mek',g:34,s:1.35,o:{k:'#e2b48b',s:'#3b3f46',t:'rambut'}},
- {id:'kumar',n:'Kumar',r:'jual',g:38,s:1.7,o:{k:'#7a4c31',s:'#26282d',t:'rambut',c:'#120f10'}},
- {id:'boy',n:'Boy',r:'mek',g:50,s:1.75,o:{k:'#b67d53',s:'#3b3f46',t:'topi',c:'#b3171f'}},
- {id:'mei',n:'Mei',r:'stor',g:24,s:1.4,o:{k:'#e2b48b',s:'#2c2c33',t:'topi',c:'#0f6b45'}},
- {id:'raju',n:'Raju',r:'mek',g:65,s:2.2,o:{k:'#7a4c31',s:'#3b3f46',t:'rambut',c:'#8f8f8f'}},
+ {id:'din',lv:1,n:'Din',r:'jual',g:16,s:1,o:{k:'#c08a5f',s:'#26282d',t:'pacak'}},
+ {id:'syafiq',lv:2,n:'Syafiq',r:'mek',g:20,s:1,o:{k:'#a9714b',s:'#3b3f46',t:'topi',c:'#e0a51f',jang:1}},
+ {id:'aman',lv:2,n:'Aman',r:'stor',g:14,s:1,o:{k:'#8d5a3a',s:'#38424f',t:'kerinting'}},
+ {id:'ina',lv:3,n:'Ina',r:'jual',g:26,s:1.3,o:{k:'#b98058',s:'#2c2c33',t:'tudung',c:'#22568c',pj:1,j:'p'}},
+ {id:'lim',lv:3,n:'Lim',r:'mek',g:34,s:1.35,o:{k:'#e2b48b',s:'#3b3f46',t:'pacak',sepet:1,cermin:'#1b1d21'}},
+ {id:'kumar',lv:4,n:'Kumar',r:'jual',g:38,s:1.7,o:{k:'#7a4c31',s:'#26282d',t:'rambut',c:'#120f10',mis:1}},
+ {id:'boy',lv:4,n:'Boy',r:'mek',g:50,s:1.75,o:{k:'#b67d53',s:'#3b3f46',t:'topi',c:'#b3171f',jaring:1,tembam:1,perut:.7}},
+ {id:'mei',lv:3,n:'Mei',r:'stor',g:24,s:1.4,o:{k:'#e2b48b',s:'#2c2c33',t:'panjang',c:'#1a1412',j:'p',sepet:1}},
+ {id:'raju',lv:5,n:'Raju',r:'mek',g:65,s:2.2,o:{k:'#7a4c31',s:'#3b3f46',t:'botak',c:'#8f8f8f',tua:1,mis:1,muda:0}},
 ];
 
 const ACARA=[
@@ -210,4 +210,6 @@ const ACARA=[
  {t:'Pemborong buat jualan murah',d:'Harga borong turun 15% hari ni.',k:.85},
 ];
 
-const NAMA=['Pak Mail','Abang Long','Haziq','Kak Nor','Ah Seng','Muthu','Uncle Raju','Aiman','Mei Ling','Pak Cik Halim','Farah','Danish','Tok Wan','Siti','Ravi','Izzat','Cikgu Azman','Makcik Senah','Jeff','Wei Jie','Amir','Priya','Bang Chik','Adik Lan'];
+/* nama perempuan dan nama orang lama, supaya sepadan dengan rupa */
+const NP=new Set(['Kak Nor','Mei Ling','Farah','Siti','Makcik Senah','Priya','Adik Lan','Kak Yah','Aisyah','Shanti']),TUA=new Set(['Pak Mail','Uncle Raju','Pak Cik Halim','Tok Wan','Cikgu Azman']);
+const NAMA=['Kak Yah','Aisyah','Shanti','Pak Mail','Abang Long','Haziq','Kak Nor','Ah Seng','Muthu','Uncle Raju','Aiman','Mei Ling','Pak Cik Halim','Farah','Danish','Tok Wan','Siti','Ravi','Izzat','Cikgu Azman','Makcik Senah','Jeff','Wei Jie','Amir','Priya','Bang Chik','Adik Lan'];
