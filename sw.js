@@ -1,9 +1,10 @@
 'use strict';
 /* sw.js: simpan semua fail supaya game boleh dimainkan tanpa internet.
    Kod dan halaman: ambil dari internet dulu, guna simpanan bila luar talian. Bunyi, fon, ikon dan Three.js: guna simpanan dulu. */
-const VERSI = 'jomrepair-14174ce6';
+const VERSI = 'jomrepair-c272f6e0';
 const FAIL = [
  "./",
+ "bunyi/alat.mp3",
  "bunyi/besar.mp3",
  "bunyi/dua.mp3",
  "bunyi/kecil.mp3",
@@ -11,16 +12,15 @@ const FAIL = [
  "bunyi/laju.mp3",
  "bunyi/skuter.mp3",
  "bunyi/sport.mp3",
- "fon/barlow-condensed-latin-700-normal.woff2",
- "fon/barlow-condensed-latin-900-normal.woff2",
  "fon/barlow-latin-500-normal.woff2",
  "fon/barlow-latin-600-normal.woff2",
  "fon/barlow-latin-700-normal.woff2",
  "fon/fon.css",
- "fon/lilita-one-latin-400-normal.woff2",
- "fon/passion-one-latin-400-normal.woff2",
- "fon/passion-one-latin-700-normal.woff2",
- "fon/passion-one-latin-900-normal.woff2",
+ "fon/kanit-latin-700-italic.woff2",
+ "fon/kanit-latin-800-italic.woff2",
+ "fon/saira-condensed-latin-700-normal.woff2",
+ "fon/saira-condensed-latin-800-normal.woff2",
+ "fon/saira-condensed-latin-900-normal.woff2",
  "ikon/apple-touch-icon.png",
  "ikon/ikon-192.png",
  "ikon/ikon-512.png",
@@ -30,7 +30,10 @@ const FAIL = [
  "js/bunyi.js",
  "js/data.js",
  "js/game.js",
+ "js/hias.js",
+ "js/kewangan.js",
  "js/mudah.js",
+ "js/orang.js",
  "js/parts.js",
  "js/radio.js",
  "js/world.js",

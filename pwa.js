@@ -1,7 +1,7 @@
 'use strict';
 /* pwa.js: butang install dan sokongan luar talian */
 {
-  const b = document.getElementById('pasang'), cara = document.getElementById('cara'), isi = document.getElementById('caraI'), muka = document.getElementById('muka'); let ajak = null;
+  const b = document.getElementById('pasang'), cara = document.getElementById('cara'), isi = document.getElementById('caraI'), muka = document.getElementById('muka'); let ajak = null; document.getElementById('mula').append(b);
   const app = /JomRepairApp/.test(navigator.userAgent), sudah = app || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), droid = /android/i.test(navigator.userAgent);
   const APK = '<a class="btn b" href="jom-repair.apk" download>Muat turun APK Android</a>';

@@ -4,10 +4,11 @@ Game 3D buka bengkel motosikal. Bermula dengan satu meja bawah pokok, sampai jad
 
 **Main di sini: https://jaziee03.github.io/jom-repair/**
 
-- 15 motor dan 24 jenis sparepart, setiap satu ada cara baiki sendiri dalam 3D
+- 15 motor rekaan dan 24 jenis sparepart, setiap satu ada cara baiki sendiri dalam 3D
 - Mod Gambar untuk main cepat, atau mod Penuh dengan teka masalah dan tawar harga
 - Beli stok, tetapkan harga, upah pekerja, naik taraf lima tahap kedai
-- Radio Malaysia secara langsung dalam bengkel
+- Duit boleh habis: pinjam bank, Pak Long atau Along, atau gulung tikar
+- Radio Malaysia secara langsung lepas beli radio kedai
 - Boleh dimainkan tanpa internet selepas dibuka sekali (radio perlu internet)
 
 ## Install
@@ -25,6 +26,9 @@ Dibina dengan Three.js r149, tanpa langkah build. Jalankan `python3 -m http.serv
 | `js/parts.js`, `js/bike.js` | Model 3D barang dan motor |
 | `js/world.js` | Kedai, alat dan persekitaran |
 | `js/baiki.js` | Cara baiki setiap barang |
+| `js/orang.js` | Orang: muka, rambut, baju dan gerak |
+| `js/hias.js` | Kampung, haiwan, kereta lalu dan hiasan kedai |
+| `js/kewangan.js` | Pilih mod, pinjaman, habis duit, tahap baru |
 | `js/mudah.js` | Mod gambar dan skrin rehat |
 | `js/radio.js` | Radio langsung |
 | `js/bunyi.js` | Bunyi enjin, alat dan suasana |
