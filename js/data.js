@@ -2,6 +2,7 @@
    Nama motor semuanya rekaan. Kod, saiz dan piawaian (C7HSA, 428, YTZ5S, JASO MA2...) ikut jenis yang ada di pasaran.
    Harga ialah harga borong anggaran dalam RM. */
 
+const VER='1.3';
 const MOTOR={
  k100:{n:'Kancil 100',j:'Kapcai klasik, 97cc karburetor',lv:1,rangka:'kapcai',enjin:'kecil',warna:['#b3171f','#1d4fa3','#1b1c20','#0f6b45']},
  a110:{n:'Angin 110 Fi',j:'Kapcai, 110cc fuel injection',lv:1,rangka:'kapcai',enjin:'kecil',disk:1,sport:1,warna:['#1d5fc4','#c4232a','#dfe1e4','#25272c']},
@@ -206,7 +207,7 @@ const ACARA=[
  {t:'Sekatan jalan malam tadi',d:'Lampu, cermin dan hon laku keras.',s:{mentol:5,cermin:5,hon:4},m:1.1},
  {t:'Hari gaji',d:'Orang tak berkira sangat pasal harga.',b:1.18,m:1.1},
  {t:'Hujung bulan, poket kering',d:'Semua orang nak murah.',b:.88},
- {t:'Musim balik kampung',d:'Semua nak servis sebelum jalan jauh.',s:{oil:4,tayar:2,rantai:2,plug:3},m:1.3},
+ {t:'Cuti sekolah baru mula',d:'Ramai nak servis sebelum berjalan jauh.',s:{oil:4,tayar:2,rantai:2,plug:3},m:1.3},
  {t:'Pemborong buat jualan murah',d:'Harga borong turun 15% hari ni.',k:.85},
 ];
 

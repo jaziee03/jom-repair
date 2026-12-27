@@ -1,15 +1,17 @@
-/* GARAJ: projek motor buruk, cawangan, koleksi dan lencana. Juga pelanggan VIP, musim balik kampung dan raya, dan notis kemas kini. */
+/* GARAJ: projek motor buruk, cawangan, koleksi dan lencana. Juga pelanggan VIP dan notis kemas kini. */
 
+/* MUSIM_BUKA: balik kampung dan raya ditutup dulu, disimpan untuk kemas kini bulan puasa. Tukar jadi true untuk hidupkan. */
+const MUSIM_BUKA=false;
 /* ---------- musim besar: balik kampung dua hari, lepas tu raya tiga hari ---------- */
 const MUSIM={
  kampung:{id:'kampung',n:2,t:'Musim balik kampung',d:'Kedai penuh. Minyak, tayar, rantai dan plug laku keras.',s:{oil:4,tayar:3,tiub:2,rantai:2.5,plug:2.5,padf:2,shoe:2},m:1.45,b:1.08},
  raya:{id:'raya',n:3,t:'Hari raya',d:'Pelanggan ramai, ada yang bagi duit raya.',s:{cermin:2.5,cover:2.5,ekzos:2,lever:1.6,grip:1.6},m:1.3,b:1.2}};
-const acaraBesar=()=>{const e=G.ev;return e&&MUSIM[e.id]&&G.hari>=e.a&&G.hari<=e.z?MUSIM[e.id]:null};
+const acaraBesar=()=>{const e=G.ev;return MUSIM_BUKA&&e&&MUSIM[e.id]&&G.hari>=e.a&&G.hari<=e.z?MUSIM[e.id]:null};
 const hariMusim=()=>{const m=acaraBesar();return m?`hari ${G.hari-G.ev.a+1} dari ${m.n}`:''};
 /* dipanggil setiap pagi. Pulang true kalau hiasan kedai perlu ditukar */
-function gerakMusim(){const dulu=G.evl||'';if(!G.evn)G.evn=Math.max(G.hari+2,8);if(G.ev&&G.hari>G.ev.z){if(G.ev.id==='kampung')G.ev={id:'raya',a:G.hari,z:G.hari+2};else{G.ev=null;G.evn=G.hari+11;beriLencana('raya')}}
+function gerakMusim(){if(!MUSIM_BUKA)return false;const dulu=G.evl||'';if(!G.evn)G.evn=Math.max(G.hari+2,8);if(G.ev&&G.hari>G.ev.z){if(G.ev.id==='kampung')G.ev={id:'raya',a:G.hari,z:G.hari+2};else{G.ev=null;G.evn=G.hari+11;beriLencana('raya')}}
  if(!G.ev&&G.hari>=G.evn)G.ev={id:'kampung',a:G.hari,z:G.hari+1};const k=acaraBesar()?.id||'';G.evl=k;return k!==dulu}
-const notaMusim=()=>!G.ev&&G.evn===G.hari+1?'Esok musim balik kampung mula. Simpan duit untuk stok minyak, tayar, rantai dan plug.':G.ev?.id==='kampung'&&G.ev.z===G.hari?'Esok raya. Kedai akan dihias, dan pelanggan bagi duit raya.':'';
+const notaMusim=()=>!MUSIM_BUKA?'':!G.ev&&G.evn===G.hari+1?'Esok musim balik kampung mula. Simpan duit untuk stok minyak, tayar, rantai dan plug.':G.ev?.id==='kampung'&&G.ev.z===G.hari?'Esok raya. Kedai akan dihias, dan pelanggan bagi duit raya.':'';
 function duitRaya(c){if(acaraBesar()?.id!=='raya'||Math.random()>.4)return;const a=[2,5,10,20,50][Math.min(4,Math.floor(Math.random()*2.4)+Math.max(0,G.lv-2))];G.duit+=a;hr().tip+=a;setTimeout(()=>terbang(c,'Duit raya +'+rm(a)),500)}
 /* baju raya: baju melayu dan songkok, atau tudung batik */
 const WRAYA=['#1f8a6a','#7a2f5a','#1c5fa3','#c9852a','#a8323a','#3a7d44','#5a4a9a'];
@@ -73,7 +75,7 @@ const LENCANA=[
  {id:'pamer',n:'Galeri Penuh',d:'Pamer 3 motor serentak',s:()=>(G.pm||[]).length>=3,p:()=>[(G.pm||[]).length,3]},
  {id:'vip1',n:'Orang Kenamaan',d:'Puaskan hati seorang VIP',s:()=>(G.vp||0)>=1},
  {id:'vip10',n:'Pilihan VIP',d:'Puaskan hati 10 VIP',s:()=>(G.vp||0)>=10,p:()=>[G.vp||0,10]},
- {id:'raya',n:'Beraya di Bengkel',d:'Buka kedai sampai habis raya',s:()=>false},
+ ...(MUSIM_BUKA?[{id:'raya',n:'Beraya di Bengkel',d:'Buka kedai sampai habis raya',s:()=>false}]:[]),
  {id:'cw1',n:'Dua Kedai',d:'Buka cawangan pertama',s:()=>cawSemua().length>=2},
  {id:'cw4',n:'Empayar Moto',d:'Buka semua cawangan',s:()=>cawSemua().length>=4,p:()=>[cawSemua().length,4]},
  {id:'kl15',n:'Kenal Semua Motor',d:'Baiki sendiri semua 15 model',s:()=>Object.keys(G.kl||{}).length>=15,p:()=>[Object.keys(G.kl||{}).length,15]},
@@ -111,5 +113,5 @@ function garajS(t){if(t)gTab=t;if(modal!=='garaj'&&!sorotG)$('umum').classList.r
 const nGaraj=()=>(G.lv>=2&&(bolehKerja()||(G.pj&&!G.pj.w&&G.pj.i>=G.pj.k.length))?1:0)+(bolehCaw()&&Object.keys(TEMPAT).some(id=>!lvDi(id)&&G.duit>=TEMPAT[id].buka)?1:0);
 
 /* ---------- notis kemas kini ---------- */
-const BAHARU=[['motor','Projek motor buruk','Beli motor karat, baiki sampai kilat, jual atau pamer depan kedai. Bermula tahap 2.'],['rumah','Cawangan baru','Tepi pantai, hentian lebuhraya dan tengah bandar. Dibuka bila kedai kau tahap 5.'],['bin','Pelanggan VIP','Datang sekejap, nak cepat, tapi bayar besar.'],['kotak','Balik kampung dan raya','Kedai penuh, ada hiasan raya dan duit raya.'],['piala','Koleksi dan lencana','Baiki semua 15 model dan cari 3 lencana rahsia.']];
+const BAHARU=[['motor','Projek motor buruk','Beli motor karat, baiki sampai kilat, jual atau pamer depan kedai. Bermula tahap 2.'],['rumah','Cawangan baru','Tepi pantai, hentian lebuhraya dan tengah bandar. Dibuka bila kedai kau tahap 5.'],['bin','Pelanggan VIP','Datang sekejap, nak cepat, tapi bayar besar.'],['piala','Koleksi dan lencana','Baiki semua 15 model dan cari 3 lencana rahsia.']];
 function kemasS(siap){helai(`<div class="kep tb"><h2>Apa yang baru</h2><span class="d" style="color:inherit">v${VER}</span></div><div class="isi"><p class="kata">Game dah dikemas kini. Kedai, duit dan stok kau semua masih ada.</p><div class="bhr">${BAHARU.map(([k,n,d])=>`<div><i>${IKON[k]}</i><p><b>${n}</b>${d}</p></div>`).join('')}</div><p class="jd">Semua ni ada dalam butang Garaj di bawah skrin.</p></div><div class="kaki"><button class="btn" id="kmT">Jom main</button></div>`,{id:'kemas',penuh:1});$('kmT').onclick=()=>{bunyi('klik');G.nv=VER;siap();simpan()}}
