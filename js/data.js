@@ -2,7 +2,7 @@
    Nama motor semuanya rekaan. Kod, saiz dan piawaian (C7HSA, 428, YTZ5S, JASO MA2...) ikut jenis yang ada di pasaran.
    Harga ialah harga borong anggaran dalam RM. */
 
-const VER='1.3',BINA='1.3.1';
+const VER='1.3',BINA='1.3.2';
 const MOTOR={
  k100:{n:'Kancil 100',j:'Kapcai klasik, 97cc karburetor',lv:1,rangka:'kapcai',enjin:'kecil',warna:['#b3171f','#1d4fa3','#1b1c20','#0f6b45']},
  a110:{n:'Angin 110 Fi',j:'Kapcai, 110cc fuel injection',lv:1,rangka:'kapcai',enjin:'kecil',disk:1,sport:1,warna:['#1d5fc4','#c4232a','#dfe1e4','#25272c']},
