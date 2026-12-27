@@ -1,7 +1,7 @@
 'use strict';
 /* urus.js: halaman tuan punya. Kunci di bawah memang awam, yang menjaga data ialah peraturan Firestore. */
 const $ = id => document.getElementById(id), F = window.FB;
-const app = F.initializeApp({ apiKey: 'AIzaSyA_SS4BybEkj08uJBseFpEjyc4zZ7_yMM0', authDomain: 'jom-repair.firebaseapp.com', projectId: 'jom-repair', appId: '1:811604925331:web:ece59fb6526de4aba1e666' });
+const app = F.initializeApp({ apiKey: 'AIzaSyA_SS4BybEkj08uJBseFpEjyc4zZ7_yMM0', authDomain: 'jom-repair.firebaseapp.com', projectId: 'jom-repair', appId: '1:811604925331:web:ece59fb6526de4aba1e666' }, 'urus'); // nama lain, supaya tak bercampur dengan log masuk player dalam game
 const au = F.getAuth(app), db = F.getFirestore(app), kol = n => F.collection(db, n);
 const TAHAP = ['Bawah Pokok', 'Bangsal Zink', 'Kedai Kampung', 'Kedai Dua Pintu', 'Pasaraya Moto'], PLAT = { web: 'Browser', pwa: 'Home Screen', apk: 'App Android' };
 const KINI = 6 * 6e4;
@@ -44,6 +44,6 @@ async function papan() {
 }
 async function muat() { $('ralat').hidden = true; $('segar').disabled = true; try { await player(true); $('isi').hidden = false; await Promise.all([ringkasan(), harian(), papan()]); } catch (e) { ralat(e); } $('segar').disabled = false; }
 setInterval(() => { if (!$('isi').hidden && !document.hidden) muat(); }, 5 * 6e4);
-F.onAuthStateChanged(au, u => { const ok = !!u; $('google').disabled = false; $('masuk').hidden = ok; $('keluar').hidden = $('segar').hidden = !ok; if (ok) muat(); else $('isi').hidden = true; });
+F.onAuthStateChanged(au, u => { const ok = !!u && !u.isAnonymous; $('google').disabled = false; $('masuk').hidden = ok; $('keluar').hidden = $('segar').hidden = !ok; if (ok) muat(); else $('isi').hidden = true; });
 $('google').onclick = async () => { $('ralat').hidden = true; try { await F.signInWithPopup(au, new F.GoogleAuthProvider()); } catch (e) { if (!/popup-closed|cancelled/.test(e.code)) ralat(e); } };
 $('keluar').onclick = () => { $('ralat').hidden = true; F.signOut(au); }; $('segar').onclick = muat; $('lagi').onclick = () => player(false).catch(ralat);
