@@ -1,7 +1,7 @@
 'use strict';
 /* sw.js: simpan semua fail supaya game boleh dimainkan tanpa internet.
    Kod dan halaman: ambil dari internet dulu, guna simpanan bila luar talian. Bunyi, fon, ikon dan Three.js: guna simpanan dulu. */
-const VERSI = 'jomrepair-c272f6e0';
+const VERSI = 'jomrepair-d7c05a9e';
 const FAIL = [
  "./",
  "bunyi/alat-2.mp3",
@@ -25,6 +25,7 @@ const FAIL = [
  "ikon/ikon-192.png",
  "ikon/ikon-512.png",
  "ikon/ikon-maskable-512.png",
+ "js/awan.js",
  "js/baiki.js",
  "js/bike.js",
  "js/bunyi.js",
@@ -37,8 +38,10 @@ const FAIL = [
  "js/parts.js",
  "js/radio.js",
  "js/world.js",
+ "lib/firebase-game-13.5.1.js",
  "lib/three.min.js",
  "index.html",
+ "privasi.html",
  "manifest.webmanifest",
  "pwa.js"
 ];

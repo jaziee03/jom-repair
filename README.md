@@ -9,7 +9,8 @@ Game 3D buka bengkel motosikal. Bermula dengan satu meja bawah pokok, sampai jad
 - Beli stok, tetapkan harga, upah pekerja, naik taraf lima tahap kedai
 - Duit boleh habis: pinjam bank, Pak Long atau Along, atau gulung tikar
 - Radio Malaysia secara langsung lepas beli radio kedai
-- Boleh dimainkan tanpa internet selepas dibuka sekali (radio perlu internet)
+- Kod simpanan untuk sambung main di telefon lain, dan papan juara
+- Boleh dimainkan tanpa internet selepas dibuka sekali (radio dan papan juara perlu internet)
 
 ## Install
 
@@ -32,7 +33,11 @@ Dibina dengan Three.js r149, tanpa langkah build. Jalankan `python3 -m http.serv
 | `js/mudah.js` | Mod gambar dan skrin rehat |
 | `js/radio.js` | Radio langsung |
 | `js/bunyi.js` | Bunyi enjin, alat dan suasana |
+| `js/awan.js` | Database: statistik, papan juara, kod simpanan |
+| `urus/` | Halaman tuan punya, perlu log masuk |
 | `js/game.js` | Pelanggan, ekonomi dan paparan |
 | `sw.js` | Sokongan luar talian |
+
+Statistik main disimpan dalam Firestore. Kunci Firebase dalam `js/awan.js` memang awam; data dijaga oleh security rules. Maklumat untuk player ada dalam `privasi.html`.
 
 Nama motor dan kedai dalam game ini rekaan. Lesen bahan luar ada dalam `LESEN.txt`.
