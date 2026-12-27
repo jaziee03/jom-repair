@@ -65,29 +65,32 @@ function jualPamer(i){const q=G.pm?.[i];if(!q)return;G.pm.splice(i,1);G.duit=bul
 
 /* ---------- koleksi dan lencana ---------- */
 function rekodBaiki(c,q){G.kl=G.kl||{};G.kl[c.m]=(G.kl[c.m]||0)+1;G.kms=q>=.85?(G.kms||0)+1:0;semakLencana()}
+/* h = hadiah duit. Makin susah makin besar. Yang boleh dapat hari pertama kecil sikit supaya tahap awal tak terlangkau */
 const LENCANA=[
- {id:'plg100',n:'Kedai Famous',d:'Layan 100 pelanggan',s:()=>G.jum.plg>=100,p:()=>[G.jum.plg,100]},
- {id:'plg1000',n:'Lagenda Kampung',d:'Layan 1,000 pelanggan',s:()=>G.jum.plg>=1000,p:()=>[G.jum.plg,1000]},
- {id:'baiki50',n:'Tangan Emas',d:'Baiki 50 motor',s:()=>G.jum.baiki>=50,p:()=>[G.jum.baiki,50]},
- {id:'bin5',n:'Lima Bintang',d:'Kedai capai 4.9 bintang',s:()=>G.rep>=4.9,p:()=>[Math.round(G.rep*10)/10,4.9]},
- {id:'lv5',n:'Tauke Besar',d:'Siap pasaraya tahap 5',s:()=>lvTinggi()>=5,p:()=>[lvTinggi(),5]},
- {id:'pj1',n:'Dari Karat ke Kilat',d:'Siapkan satu projek motor',s:()=>(G.pjs||0)>=1},
- {id:'pj5',n:'Raja Projek',d:'Siapkan 5 projek motor',s:()=>(G.pjs||0)>=5,p:()=>[G.pjs||0,5]},
- {id:'pamer',n:'Galeri Penuh',d:'Pamer 3 motor serentak',s:()=>(G.pm||[]).length>=3,p:()=>[(G.pm||[]).length,3]},
- {id:'vip1',n:'Orang Kenamaan',d:'Puaskan hati seorang VIP',s:()=>(G.vp||0)>=1},
- {id:'vip10',n:'Pilihan VIP',d:'Puaskan hati 10 VIP',s:()=>(G.vp||0)>=10,p:()=>[G.vp||0,10]},
- ...(MUSIM_BUKA?[{id:'raya',n:'Beraya di Bengkel',d:'Buka kedai sampai habis raya',s:()=>false}]:[]),
- {id:'cw1',n:'Dua Kedai',d:'Buka cawangan pertama',s:()=>cawSemua().length>=2},
- {id:'cw4',n:'Empayar Moto',d:'Buka semua cawangan',s:()=>cawSemua().length>=4,p:()=>[cawSemua().length,4]},
- {id:'kl15',n:'Kenal Semua Motor',d:'Baiki sendiri semua 15 model',s:()=>Object.keys(G.kl||{}).length>=15,p:()=>[Object.keys(G.kl||{}).length,15]},
- {id:'kemas',n:'Tak Pernah Silap',d:'10 kerja kemas berturut turut',r:1,s:()=>(G.kms||0)>=10},
- {id:'malam',n:'Burung Hantu',d:'Main lepas pukul 12 malam',r:1,s:()=>new Date().getHours()<4},
- {id:'kucing',n:'Kawan Si Oyen',d:'Usap kucing kedai',r:1,s:()=>false}];
-const hadiahL=()=>20*lvTinggi();let LQ=[],lqT=0;
-function beriLencana(id,diam){G.bg=G.bg||{};if(G.bg[id])return false;const l=LENCANA.find(x=>x.id===id);if(!l)return false;G.bg[id]=G.hari;G.duit+=hadiahL();if(!diam)LQ.push(l);return true}
-function semakLencana(diam){let n=0;for(const l of LENCANA)if(l.s()&&beriLencana(l.id,diam))n++;return n}
+ {id:'plg100',h:200,n:'Kedai Famous',d:'Layan 100 pelanggan',s:()=>G.jum.plg>=100,p:()=>[G.jum.plg,100]},
+ {id:'plg1000',h:2000,n:'Lagenda Kampung',d:'Layan 1,000 pelanggan',s:()=>G.jum.plg>=1000,p:()=>[G.jum.plg,1000]},
+ {id:'baiki50',h:300,n:'Tangan Emas',d:'Baiki 50 motor',s:()=>G.jum.baiki>=50,p:()=>[G.jum.baiki,50]},
+ {id:'bin5',h:300,n:'Lima Bintang',d:'Kedai capai 4.9 bintang',s:()=>G.rep>=4.9,p:()=>[Math.round(G.rep*10)/10,4.9]},
+ {id:'lv5',h:1000,n:'Tauke Besar',d:'Siap pasaraya tahap 5',s:()=>lvTinggi()>=5,p:()=>[lvTinggi(),5]},
+ {id:'pj1',h:200,n:'Dari Karat ke Kilat',d:'Siapkan satu projek motor',s:()=>(G.pjs||0)>=1},
+ {id:'pj5',h:1000,n:'Raja Projek',d:'Siapkan 5 projek motor',s:()=>(G.pjs||0)>=5,p:()=>[G.pjs||0,5]},
+ {id:'pamer',h:500,n:'Galeri Penuh',d:'Pamer 3 motor serentak',s:()=>(G.pm||[]).length>=3,p:()=>[(G.pm||[]).length,3]},
+ {id:'vip1',h:200,n:'Orang Kenamaan',d:'Puaskan hati seorang VIP',s:()=>(G.vp||0)>=1},
+ {id:'vip10',h:800,n:'Pilihan VIP',d:'Puaskan hati 10 VIP',s:()=>(G.vp||0)>=10,p:()=>[G.vp||0,10]},
+ ...(MUSIM_BUKA?[{id:'raya',h:500,n:'Beraya di Bengkel',d:'Buka kedai sampai habis raya',s:()=>false}]:[]),
+ {id:'cw1',h:1500,n:'Dua Kedai',d:'Buka cawangan pertama',s:()=>cawSemua().length>=2},
+ {id:'cw4',h:5000,n:'Empayar Moto',d:'Buka semua cawangan',s:()=>cawSemua().length>=4,p:()=>[cawSemua().length,4]},
+ {id:'kl15',h:1500,n:'Kenal Semua Motor',d:'Baiki sendiri semua 15 model',s:()=>Object.keys(G.kl||{}).length>=15,p:()=>[Object.keys(G.kl||{}).length,15]},
+ {id:'kemas',h:300,n:'Tak Pernah Silap',d:'10 kerja kemas berturut turut',r:1,s:()=>(G.kms||0)>=10},
+ {id:'malam',h:100,n:'Burung Hantu',d:'Main lepas pukul 12 malam',r:1,s:()=>new Date().getHours()<4},
+ {id:'kucing',h:100,n:'Kawan Si Oyen',d:'Usap kucing kedai',r:1,s:()=>false}];
+let LQ=[],lqT=0;
+function beriLencana(id,diam){G.bg=G.bg||{};if(G.bg[id])return false;const l=LENCANA.find(x=>x.id===id);if(!l)return false;G.bg[id]=G.hari;G.duit=bul2(G.duit+l.h);if(!diam)LQ.push(l);return true}
+function semakLencana(diam){const L=[];for(const l of LENCANA)if(l.s()&&beriLencana(l.id,diam))L.push(l);return L}
+/* simpanan lama: lencana yang dah dapat dibayar beza hadiah baru, sekali saja */
+function tambahHadiahLama(){if(G.lh)return 0;G.lh=1;const v=LENCANA.reduce((a,l)=>a+(G.bg?.[l.id]?Math.max(0,l.h-20*lvTinggi()):0),0);if(v)G.duit=bul2(G.duit+v);return v}
 /* papar satu satu, tunggu notis lain habis */
-function paparLencana(dt){if((lqT-=dt)>0)return;const e=$('lcn');if(!e.hidden){e.hidden=true;lqT=.4;return}if(!LQ.length||BK||rehat||$('umum').classList.contains('on')||$('hud').hidden)return;const l=LQ.shift();e.innerHTML=`<i>${IKON.piala}</i><span><b>${l.n}</b>${l.d}. Hadiah ${rm(hadiahL())}</span>`;e.hidden=false;lqT=3.4;bunyi('naik')}
+function paparLencana(dt){if((lqT-=dt)>0)return;const e=$('lcn');if(!e.hidden){e.hidden=true;lqT=.4;return}if(!LQ.length||BK||rehat||$('umum').classList.contains('on')||$('hud').hidden)return;const l=LQ.shift();e.innerHTML=`<i>${IKON.piala}</i><span><b>${l.n}</b>${l.d}. Hadiah <strong>${rm(l.h)}</strong></span>`;e.hidden=false;lqT=3.4;bunyi('naik');setTimeout(()=>bunyi('duit'),350)}
 /* tekan kucing */
 function usapKucing(x,y){if(modal||rehat||!W.kucing?.parent)return;const p=W.kucing.getWorldPosition(new T3.Vector3()),[a,b,ok]=keSkrin(p.x,p.y+.12,p.z);if(!ok||Math.hypot(a-x,b-y)>34)return;terbang({g:{position:p}},'Meow!');bunyi('klik');beriLencana('kucing')}
 
@@ -103,7 +106,7 @@ function isiProjek(){if(G.lv<2&&!G.pj&&!(G.pm||[]).length)return`<p class="kata"
  else a=`<div class="pjb">${im('m:'+p.m+':'+p.w)}</div><h3 class="pjt">${MOTOR[p.m].n} dah macam baru!</h3><h3 class="jt">Siapa nak beli?</h3><div class="hrg">${pembeliPj().map(([n,h])=>`<button data-jl="${h}"><span style="color:inherit"><b>${esc(n)}</b><span>${h>=nilaiPj()*1.02?'Suka sangat':h>=nilaiPj()*.95?'Harga pasaran':'Cuba nasib'}</span></span><em>${rm(h)}</em></button>`).join('')}</div><p class="jd">Tawaran bertukar esok kalau kau nak tunggu.</p><button class="btn b lbr" id="pjP"${(G.pm||[]).length>=3?' disabled':''}>${(G.pm||[]).length>=3?'Tempat pameran dah penuh':'Pamer depan kedai, pelanggan +4%'}</button>`;
  const pm=G.pm||[];return a+(pm.length?`<h3 class="jt">Motor pameran (${pm.length}/3)</h3>${pm.map((q,i)=>`<div class="pjk">${im('m:'+q.m+':'+q.w)}<div><h3>${MOTOR[q.m].n}</h3><p>Pelanggan 4% lebih ramai</p></div><button class="btn p" data-pmj="${i}">Jual ${rm(q.h)}</button></div>`).join('')}`:'')}
 function isiCaw(pagi){const L=cawLain(),b=bolehCaw();return`<p class="kata">${pagi?'Pilih satu sebelum mula hari ni. Kedai lain terus berjalan kalau ada pekerja jaga.':b?'Satu duit, banyak kedai. Kedai yang kau tinggal terus berjalan kalau ada pekerja jaga.':`Siapkan kedai Kampung sampai tahap 5 dulu. Sekarang tahap ${lvDi('asal')}.`}</p>${G.buka&&b?'<p class="nt">Tutup kedai hari ni dulu, baru boleh pindah atau buka cawangan.</p>':''}${Object.keys(TEMPAT).map(id=>{const T=TEMPAT[id],kini=id===TPi,s=kini?G:L[id];return`<div class="cwk ${id}${s?'':' tutupC'}"><div class="gbr"><i></i><b>${T.n}</b>${kini?'<em>Kau di sini</em>':''}</div><div class="cwi"><p>${T.d}</p>${T.h>1?`<p class="jd">Harga jual ${pct(T.h-1)}% lebih tinggi, kos naik tahap ${T.k} kali ganda.</p>`:''}${s?`<p><b>Tahap ${s.lv}</b>, ${s.pk.length} pekerja, ${s.rep.toFixed(1)} bintang${kini?'':untungCaw(s)?`. Masuk <b class="u">${rm(untungCaw(s))}</b> sehari`:s.pk.length?'':'. <b class="x">Tak ada pekerja, kedai tutup</b>'}</p>`:''}${kini?pagi?`<button class="btn" id="cwK">Kekal di sini</button>`:'':s?`<button class="btn b" data-cwp="${id}"${G.buka?' disabled':''}>Pergi ke sini</button>`:G.duit<T.buka&&b?`<p class="jd">Kos buka ${rm(T.buka)}. Kumpul ${rm(Math.ceil(T.buka-G.duit))} lagi.</p>`:`<button class="btn${pagi?' p':''}" data-cwb="${id}"${!b||G.buka||G.duit<T.buka?' disabled':''}>Buka cawangan ${rm(T.buka)}</button>`}</div></div>`}).join('')}`}
-function isiKoleksi(){const k=G.kl||{},b=G.bg||{};return`<h3 class="jt">Motor yang kau dah baiki (${Object.keys(k).length}/15)</h3><p class="jd">Baiki sendiri untuk buka. 10 kali dapat bingkai emas.</p><div class="klk">${Object.keys(MOTOR).map(m=>`<div class="${k[m]>=10?'emas':k[m]?'ada':''}">${im((k[m]?'m:':'g:')+m+':'+MOTOR[m].warna[0])}<b>${k[m]?MOTOR[m].n:'?'}</b><span>${k[m]?k[m]+' kali':'Belum'}</span></div>`).join('')}</div><h3 class="jt">Lencana (${Object.keys(b).length}/${LENCANA.length})</h3><div class="lck">${LENCANA.map(l=>{const a=b[l.id],p=!a&&l.p?l.p():null;return`<div class="${a?'ada':''}"><i>${a||!l.r?IKON.piala:IKON.kunci}</i><div><b>${a||!l.r?l.n:'Lencana rahsia'}</b><span>${a||!l.r?l.d:'Cari sendiri macam mana nak dapat'}</span>${p?bar2(p[0],p[1]):''}</div></div>`}).join('')}</div>`}
+function isiKoleksi(){const k=G.kl||{},b=G.bg||{};return`<h3 class="jt">Motor yang kau dah baiki (${Object.keys(k).length}/15)</h3><p class="jd">Baiki sendiri untuk buka. 10 kali dapat bingkai emas.</p><div class="klk">${Object.keys(MOTOR).map(m=>`<div class="${k[m]>=10?'emas':k[m]?'ada':''}">${im((k[m]?'m:':'g:')+m+':'+MOTOR[m].warna[0])}<b>${k[m]?MOTOR[m].n:'?'}</b><span>${k[m]?k[m]+' kali':'Belum'}</span></div>`).join('')}</div><h3 class="jt">Lencana (${Object.keys(b).length}/${LENCANA.length})</h3><p class="jd">Setiap lencana ada hadiah duit. Makin susah, makin besar.</p><div class="lck">${LENCANA.map(l=>{const a=b[l.id],p=!a&&l.p?l.p():null;return`<div class="${a?'ada':''}"><i>${a||!l.r?IKON.piala:IKON.kunci}</i><div><b>${a||!l.r?l.n:'Lencana rahsia'}</b><span>${a||!l.r?l.d:'Cari sendiri macam mana nak dapat'}</span><em>${a?'Dah dapat':'Hadiah'} ${rm(l.h)}</em>${p?bar2(p[0],p[1]):''}</div></div>`}).join('')}</div>`}
 function garajS(t){if(t)gTab=t;if(modal!=='garaj'&&!sorotG)$('umum').classList.remove('on');const T=[['projek','Projek'],['cawangan','Cawangan'],['koleksi','Koleksi']],lama=modal==='garaj'?$('helai').querySelector('.isi')?.scrollTop:0,sm=garajS.t===gTab;garajS.t=gTab;
  helai(kepala('Garaj')+`<div class="gred dua tiga">${T.map(([k,n])=>`<button data-gt="${k}" class="${k===gTab?'on':''}">${n}</button>`).join('')}</div><div class="isi">${gTab==='projek'?isiProjek():gTab==='cawangan'?isiCaw():isiKoleksi()}</div>`,{id:'garaj',penuh:1,tutup:()=>{tutup();sorotKan()}});const H=$('helai');if(sm&&lama)H.querySelector('.isi').scrollTop=lama;
  const ik=(s,f)=>H.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
