@@ -209,8 +209,10 @@ function badanSport(b,id,M,c,F){const c2=c==='#17181c'||c==='#23262c'?'#c4232a':
  hendal(b,id,F?.4:.42,F?.93:1.02,F?.31:.36,{disc:1});honB(b,id,.55,.66,.1);kaki(b,-.08,.34,.17);tongkat(b,-.08)}
 
 /* bina + cache */
-const GM=new Map();
-function binaMotor(id,warna,q,o={}){const k=[id,warna,q,o.hanya||'',o.gr||0,o.tanpa?[...o.tanpa].join():'',o.dalam?[...o.dalam].join():''].join('|');let G=GM.get(k);if(!G){const b=new B(q),M=MOTOR[id];b.hanya=o.hanya;b.tanpa=o.tanpa&&new Set(o.tanpa);b.dalam=o.dalam&&new Set(o.dalam);b.gr=o.gr||0;RANGKA[M.rangka](b,id,M,warna);G=b.build();G.T=b.T;GM.set(k,G);if(GM.size>150)GM.delete(GM.keys().next().value)}return G}
+const GM=new Gudang(48);
+function binaMotor(id,warna,q,o={}){const k=[id,warna,q,o.hanya||'',o.gr||0,o.tanpa?[...o.tanpa].join():'',o.dalam?[...o.dalam].join():''].join('|');let G=GM.get(k);if(!G){const b=new B(q),M=MOTOR[id];b.hanya=o.hanya;b.tanpa=o.tanpa&&new Set(o.tanpa);b.dalam=o.dalam&&new Set(o.dalam);b.gr=o.gr||0;RANGKA[M.rangka](b,id,M,warna);G=b.build();G.T=b.T;GM.set(k,G)}return G}
+/* titik pada motor (gandar, brek, lampu) sama untuk semua warna dan kehalusan, jadi cukup dibina sekali dengan ringkas */
+const TITIK={};function titikMotor(id){if(!TITIK[id]){const b=new B(.2);RANGKA[MOTOR[id].rangka](b,id,MOTOR[id],MOTOR[id].warna[0]);TITIK[id]=b.T}return TITIK[id]}
 const geoMotor=(id,w,q=.5)=>binaMotor(id,w,q);
 /* motor untuk jalan: badan + dua roda yang boleh pusing */
 function buatMotor(id,w){const q=.42,g=new T3.Group(),bd=new T3.Mesh(binaMotor(id,w,q,{tanpa:['rodaD','rodaB']}),BAHAN);bd.castShadow=true;g.add(bd);g.userData.roda=[];for(const t of['rodaD','rodaB']){const G=binaMotor(id,w,q,{hanya:t}),p=G.T[t],h=new T3.Group(),m=new T3.Mesh(G,BAHAN);m.castShadow=true;h.position.copy(p);m.position.copy(p).negate();h.add(m);g.add(h);g.userData.roda.push([h,p.R])}g.userData.id=id;const by=bayang(2.15,.85,.7);g.add(by);return g}

@@ -2,7 +2,7 @@
    Game tetap jalan macam biasa kalau internet tak ada atau player tutup bahagian ni. */
 const AWAN=(()=>{
  const TETAP={apiKey:'AIzaSyA_SS4BybEkj08uJBseFpEjyc4zZ7_yMM0',authDomain:'jom-repair.firebaseapp.com',projectId:'jom-repair',appId:'1:811604925331:web:ece59fb6526de4aba1e666'};
- const VERSI=VER,PUSTAKA='lib/firebase-game-13.5.1.js',KA='jom-repair-awan',HURUF='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+ const VERSI=BINA,PUSTAKA='lib/firebase-game-13.5.1.js',KA='jom-repair-awan',HURUF='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
  /* tak hidup dalam halaman claude.ai (internet disekat) dan masa ujian di komputer sendiri */
  const ujian=/^(localhost|127\.|\[::1\])/.test(location.hostname)&&!/[?&]awan=1/.test(location.search),boleh=/^http/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname)&&!ujian;
  let st={on:1,papan:0,sesi:0,min:0,hd:[]};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KA)))}catch(e){}

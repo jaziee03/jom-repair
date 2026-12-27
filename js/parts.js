@@ -1,6 +1,14 @@
 /* Pembina geometri: kumpul banyak bentuk jadi satu mesh berwarna supaya ringan di telefon */
 const T3=THREE,PI=Math.PI,TAU=PI*2;
 const HIJ={c:new Map(),w(c){let v=this.c.get(c);if(!v){v=new T3.Color(c).convertSRGBToLinear();this.c.set(c,v)}return v}};
+/* simpanan bentuk 3D dengan had MB. Yang paling lama tak diguna dibuang dari memori telefon dan kad grafik, dan dibina semula kalau perlu */
+const saizG=g=>{let s=0;for(const k in g.attributes)s+=g.attributes[k].array.byteLength;return s};
+class Gudang{constructor(mb){this.m=new Map();this.had=mb*1e6;this.b=0}
+ get(k){const g=this.m.get(k);if(g){this.m.delete(k);this.m.set(k,g)}return g}
+ set(k,g){this.b+=saizG(g);this.m.set(k,g);while(this.b>this.had&&this.m.size>1)this.buang(this.m.keys().next().value)}
+ buang(k){const g=this.m.get(k);if(!g)return;this.b-=saizG(g);this.m.delete(k);g.dispose()}
+ tapis(f){for(const k of[...this.m.keys()])if(f(k))this.buang(k)}
+ get size(){return this.m.size}values(){return this.m.values()}}
 class B{
  constructor(q=1){this.q=q;this.k={d:[],m:[],g:[]};this.st=[new T3.Matrix4()];this.tg=[];this.T={}}
  /* bahagian bernama: boleh dibuang (tanpa) atau dibina sendirian (hanya). dlm = hanya wujud bila diminta */
@@ -26,12 +34,12 @@ class B{
    for(let i=0;i<n;i++){const j=(g.start+i)*3;v.set(P[j],P[j+1],P[j+2]).applyMatrix4(M);o[i*3]=v.x;o[i*3+1]=v.y;o[i*3+2]=v.z;v.set(Q[j],Q[j+1],Q[j+2]).applyMatrix3(N).normalize();u[i*3]=v.x;u[i*3+1]=v.y;u[i*3+2]=v.z}
    this.k['dmg'[g.materialIndex]].push({o,u,h,n})}
   return this}
- kotak(w,h,d,c,m,p,r){return this.add(new T3.BoxGeometry(w,h,d),c,m,p,r)}
- sil(a,b,h,c,m,p,r,n=24,open){return this.add(new T3.CylinderGeometry(a,b,h,n<9?n:this.s(n),1,!!open),c,m,p,r)}
- bola(R,c,m,p,s,n=20){return this.add(new T3.SphereGeometry(R,this.s(n),this.s(n*.7)),c,m,p,null,s)}
- donat(R,r,c,m,p,rot,n=36,k=10,arc=TAU,s){return this.add(new T3.TorusGeometry(R,r,this.s(k),this.s(n),arc),c,m,p,rot,s)}
- larik(pts,c,m,p,r,n=32){return this.add(new T3.LatheGeometry(pts.map(a=>new T3.Vector2(a[0],a[1])),this.s(n)),c,m,p,r)}
- paip(pts,r,c,m,n=24,k=8,closed){return this.add(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts.map(a=>new T3.Vector3(...a)),!!closed),this.s(n),r,Math.max(5,this.s(k)),!!closed),c,m)}
+ kotak(w,h,d,c,m,p,r){if(!this.buka())return this;return this.add(new T3.BoxGeometry(w,h,d),c,m,p,r)}
+ sil(a,b,h,c,m,p,r,n=24,open){if(!this.buka())return this;return this.add(new T3.CylinderGeometry(a,b,h,n<9?n:this.s(n),1,!!open),c,m,p,r)}
+ bola(R,c,m,p,s,n=20){if(!this.buka())return this;return this.add(new T3.SphereGeometry(R,this.s(n),this.s(n*.7)),c,m,p,null,s)}
+ donat(R,r,c,m,p,rot,n=36,k=10,arc=TAU,s){if(!this.buka())return this;return this.add(new T3.TorusGeometry(R,r,this.s(k),this.s(n),arc),c,m,p,rot,s)}
+ larik(pts,c,m,p,r,n=32){if(!this.buka())return this;return this.add(new T3.LatheGeometry(pts.map(a=>new T3.Vector2(a[0],a[1])),this.s(n)),c,m,p,r)}
+ paip(pts,r,c,m,n=24,k=8,closed){if(!this.buka())return this;return this.add(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts.map(a=>new T3.Vector3(...a)),!!closed),this.s(n),r,Math.max(5,this.s(k)),!!closed),c,m)}
  /* bentuk 2D ditolak jadi tebal, licin kalau l=true */
  plat(pts,d,c,m,p,r,o={}){if(!this.buka())return this;let S;if(pts instanceof T3.Shape)S=pts;else{let q=pts;if(o.l)q=new T3.CatmullRomCurve3(pts.map(a=>new T3.Vector3(a[0],a[1],0)),true,'catmullrom',o.te??.5).getPoints(this.s(o.n||pts.length*5));else q=pts.map(a=>({x:a[0],y:a[1]}));S=new T3.Shape(q.map(a=>new T3.Vector2(a.x,a.y)))}
   const b=o.b||0,g=new T3.ExtrudeGeometry(S,{depth:Math.max(.001,d-2*b),bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:this.q>.7?4:this.q>.45?2:1,curveSegments:this.s(o.cs||12)});g.translate(0,0,-(d-2*b)/2);return this.add(o.l||b?halus(g,o.l?.72:.82):g,c,m,p,r)}
@@ -145,7 +153,7 @@ function kabel(b,p,g){const c=g===1?'#2b2d31':HITAM,R=6.5;const P=[];const N=b.q
  const t=(q,r,d)=>{b.push(q,[0,0,r]);b.sil(.55,.55,1.6,BESI,'m',[0,d*.8,0],null,12);b.sil(.85,.85,.5,BESI,'m',[0,d*1.4,0],null,6);b.sil(.42,.42,1.8,EMAS,'m',[0,d*2.3,0],null,12);b.sil(.1,.1,3.4,KROM,'m',[0,d*4.6,0],null,6);b.sil(p.c?.5:.38,p.c?.5:.38,.7,KROM,'m',[0,d*6.4,0],[PI/2,0,0],12).pop()};t(f,Math.atan2(f[1],f[0]),-1);t(e,Math.atan2(e[1],e[0]),1)}
 
 /* Cache geometri siap ikut SKU + gred */
-const GEO=new Map();
+const GEO=new Gudang(30);
 function geoPart(sku,g=0,q=1){const k=sku.id+'|'+g+'|'+q;let G=GEO.get(k);if(!G){const b=new B(q);MODEL[sku.t](b,sku.p,g);G=b.build();G.lbl=b.lbl;GEO.set(k,G)}return G}
 function meshPart(sku,g=0,q=1){const G=geoPart(sku,g,q),m=new T3.Mesh(G,BAHAN);m.castShadow=true;if(G.lbl&&q>=1)m.add(labelMesh(G.lbl));return m}
 function labelMesh(l){const c=document.createElement('canvas');c.width=256;c.height=Math.max(32,Math.round(256*l.h/l.w));const x=c.getContext('2d');x.fillStyle=l.c;x.textAlign='center';x.textBaseline='middle';let s=c.height*.95;x.font=`900 ${s}px "Saira Condensed",Arial Narrow,sans-serif`;const w=x.measureText(l.t).width;if(w>246){s*=246/w;x.font=`900 ${s}px "Saira Condensed",Arial Narrow,sans-serif`}x.fillText(l.t,128,c.height*.54);const t=new T3.CanvasTexture(c);t.encoding=T3.sRGBEncoding;const m=new T3.Mesh(new T3.PlaneGeometry(l.w,l.h),new T3.MeshBasicMaterial({map:t,transparent:true}));m.position.set(...l.p);return m}

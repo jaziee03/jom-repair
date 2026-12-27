@@ -4,7 +4,7 @@ const W={mod:'dunia',siap:false};
 function mulaDunia(cv){
  const R=W.R=new T3.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
  R.outputEncoding=T3.sRGBEncoding;R.toneMapping=T3.ACESFilmicToneMapping;R.toneMappingExposure=1.02;R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFSoftShadowMap;R.setClearColor(0,0);
- const dpr=Math.min(devicePixelRatio||1,2);R.setPixelRatio(dpr);
+ W.ringan=matchMedia('(pointer:coarse)').matches;const dpr=Math.min(devicePixelRatio||1,2);R.setPixelRatio(dpr);
  /* pantulan untuk besi */
  const es=new T3.Scene(),mb=(c,i)=>new T3.MeshBasicMaterial({color:lin(c).multiplyScalar(i),side:T3.BackSide});
  es.add(new T3.Mesh(new T3.BoxGeometry(20,12,20),[mb('#8fa3b0',.55),mb('#8fa3b0',.55),mb('#dfeaf2',1),mb('#6b5b47',.35),mb('#a9b7bf',.6),mb('#7d8b94',.45)]));
@@ -211,7 +211,7 @@ function lukis(){const R=W.R;if(W.mod==='dunia'){kiraKamera();R.render(W.S,W.cam
 /* thumbnail: lukis di sudut kanvas utama lalu salin */
 const THUMB=new Map(),BARIS=[];let tcam;
 function thumb(kunci,fn,k=4.5,d=[.5,.38,1]){if(THUMB.has(kunci))return THUMB.get(kunci);const R=W.R,s=176,px=R.getPixelRatio();if(!tcam){tcam=new T3.PerspectiveCamera(26,1,.01,2000);W.T=new T3.Scene();W.T.environment=W.env;const l=new T3.DirectionalLight(0xffffff,1.7);l.position.set(2,4,3);W.T.add(l)}
- const o=fn(),S=o.geometry.boundingSphere;tcam.near=S.radius*.1;tcam.far=S.radius*20;tcam.updateProjectionMatrix();tcam.position.copy(S.center).add(new T3.Vector3(...d).normalize().multiplyScalar(S.radius*k));tcam.lookAt(S.center);W.T.add(o);const q=s/px;R.setViewport(0,0,q,q);R.setScissor(0,0,q,q);R.setScissorTest(true);R.clear();R.render(W.T,tcam);W.T.remove(o);
+ const o=fn(),S=o.geometry.boundingSphere;tcam.near=S.radius*.1;tcam.far=S.radius*20;tcam.updateProjectionMatrix();tcam.position.copy(S.center).add(new T3.Vector3(...d).normalize().multiplyScalar(S.radius*k));tcam.lookAt(S.center);W.T.add(o);const q=s/px;R.setViewport(0,0,q,q);R.setScissor(0,0,q,q);R.setScissorTest(true);R.clear();R.render(W.T,tcam);W.T.remove(o);o.traverse(m=>{if(m.isMesh)m.geometry.dispose()});
  const c=document.createElement('canvas');c.width=c.height=s;c.getContext('2d').drawImage(R.domElement,0,R.domElement.height-s,s,s,0,0,s,s);R.setScissorTest(false);R.setViewport(0,0,W.w,W.h);const u=c.toDataURL('image/webp',.85);THUMB.set(kunci,u);return u}
 function thumbUrl(k){if(k.startsWith('k:')||k.startsWith('g:')){const[j,id,w,v]=k.split(':');return thumb(k,()=>j==='k'?new T3.Mesh(karat(geoMotor(id,w,.6),v/100),BHD):new T3.Mesh(geoMotor(id,w,.6),W.gelap||(W.gelap=new T3.MeshBasicMaterial({color:0x9fb0b6}))),4.5,[.3,.2,1])}if(k.startsWith('m:')){const[,id,w]=k.split(':');return thumb(k,()=>new T3.Mesh(geoMotor(id,w,.6),BHD),4.5,[.3,.2,1])}if(k.startsWith('o:')){const p=PEKERJA.find(p=>p.id===k.slice(2));return thumb(k,()=>{const g=buatOrang(bajuPekerja(p),false);g.geometry={boundingSphere:new T3.Sphere(new T3.Vector3(0,1.555,0),.27)};return g},4.6,[1,.12,.42])}const[id,g]=k.split('|');return thumb(k,()=>meshPart(SKU[id],+g||0,1))}
 /* isi semua <img data-th> perlahan lahan supaya tak sangkut */

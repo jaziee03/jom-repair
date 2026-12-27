@@ -1,5 +1,5 @@
 /* ORANG: kepala berbentuk dengan muka dilukis, rambut, tudung, songkok, topi, helmet, baju dan tangan. Setiap anggota berasingan supaya boleh bergerak. */
-const GO=new Map();
+const GO=new Gudang(24);
 function geoO(k,f,q=.75){let G=GO.get(k);if(!G){const b=new B(q);f(b);G=b.build();GO.set(k,G)}return G}
 const _ls=(P,x)=>{let i=0;while(i<P.length-2&&x>P[i+1][0])i++;const[a,b]=P[i],[c,d]=P[i+1],t=Math.min(1,Math.max(0,(x-a)/(c-a))),s=t*t*(3-2*t);return b+(d-b)*s},_ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)},_ga=(x,s)=>Math.exp(-x*x/s/s);
 const gelapkan=(c,k)=>'#'+new T3.Color(c).multiplyScalar(k).getHexString(),campurW=(a,b,t)=>'#'+new T3.Color(a).lerp(new T3.Color(b),t).getHexString();
@@ -35,7 +35,7 @@ function lukisMuka(o,mood){const c=document.createElement('canvas');c.width=c.he
  else if(!P&&!o.muda)bul(620,R=>{const z=(R()*2-1)*.07,y=-.05-R()*.07+Math.abs(z)*.35;return Math.abs(z)<.022&&y>-.074&&y<-.05?0:[y,z,0,1.6,.17]});
  if(o.tahi)E(-.045,.034,.0017,.0017,'#2a1710',.85);
  const t=new T3.CanvasTexture(c);t.encoding=T3.sRGBEncoding;t.anisotropy=4;return t}
-const bahanMuka=(o,mood)=>{const k=JSON.stringify([o.k,o.j,o.mt,o.rg,o.tua,o.mis,o.jang,o.sepet,o.muda,o.tahi,mood]);let m=TM.get(k);if(!m){m=new T3.MeshStandardMaterial({map:lukisMuka(o,mood),roughness:.66,envMapIntensity:.6});TM.set(k,m)}return m};
+const bahanMuka=(o,mood)=>{const k=JSON.stringify([o.k,o.j,o.mt,o.rg,o.tua,o.mis,o.jang,o.sepet,o.muda,o.tahi,mood]);let m=TM.get(k);if(!m){m=new T3.MeshStandardMaterial({map:lukisMuka(o,mood),roughness:.66,envMapIntensity:.6});TM.set(k,m);if(TM.size>40){const x=TM.keys().next().value,y=TM.get(x);TM.delete(x);y.map.dispose();y.dispose()}}else{TM.delete(k);TM.set(k,m)}return m};
 const GK=new Map();function geoKulit(o){const k=(o.j||'')+(o.tembam?1:0);let g=GK.get(k);if(!g){g=gridKepala(40,32,(x,y,z)=>kulitKepala(x,y,z,o));const p=g.attributes.position,u=new Float32Array(p.count*2),n=g.attributes.normal;for(let i=0;i<p.count;i++){const dp=_ss(-.01,.03,p.getX(i));u[i*2]=.5-p.getZ(i)*dp/.262-(1-dp)*Math.sign(p.getZ(i)||1)*.47;u[i*2+1]=.5+p.getY(i)*dp/.262+(1-dp)*.0}g.setAttribute('uv',new T3.BufferAttribute(u,2));GK.set(k,g)}return g}
 
 /* ---------- rambut dan tutup kepala ---------- */
