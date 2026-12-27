@@ -8,8 +8,12 @@ Game 3D buka bengkel motosikal. Bermula dengan satu meja bawah pokok, sampai jad
 - Mod Gambar untuk main cepat, atau mod Penuh dengan teka masalah dan tawar harga
 - Beli stok, tetapkan harga, upah pekerja, naik taraf lima tahap kedai
 - Duit boleh habis: pinjam bank, Pak Long atau Along, atau gulung tikar
+- Lepas tahap 5, buka cawangan di tepi pantai, hentian lebuhraya dan tengah bandar
+- Projek motor buruk: baiki motor karat, cat semula, jual atau pamer
+- Pelanggan VIP, koleksi motor dan lencana
 - Radio Malaysia secara langsung lepas beli radio kedai
 - Kod simpanan untuk sambung main di telefon lain, dan papan juara
+- App Android ambil versi baru sendiri bila ada internet
 - Boleh dimainkan tanpa internet selepas dibuka sekali (radio dan papan juara perlu internet)
 
 ## Install
@@ -30,6 +34,8 @@ Dibina dengan Three.js r149, tanpa langkah build. Jalankan `python3 -m http.serv
 | `js/orang.js` | Orang: muka, rambut, baju dan gerak |
 | `js/hias.js` | Kampung, haiwan, kereta lalu dan hiasan kedai |
 | `js/kewangan.js` | Pilih mod, pinjaman, habis duit, tahap baru |
+| `js/cawangan.js` | Empat tempat: angka, pekerja dan suasana 3D |
+| `js/garaj.js` | Projek motor, VIP, koleksi, lencana, notis baru |
 | `js/mudah.js` | Mod gambar dan skrin rehat |
 | `js/radio.js` | Radio langsung |
 | `js/bunyi.js` | Bunyi enjin, alat dan suasana |
