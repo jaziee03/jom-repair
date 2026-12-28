@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>Urus Jom Repair!</title>
-<link rel="icon" href="../ikon/ikon-192.png">
+<meta name="theme-color" content="#115563"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Urus Jom">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="urus-192.png"><link rel="apple-touch-icon" href="urus-180.png">
 <link rel="stylesheet" href="../fon/fon-2.css">
 <style>
 :root{color-scheme:light;--biru:#115563;--biru2:#0a3a45;--jingga:#ff7a1f;--dakwat:#0b2a33;--kelabu:#51666d;--garis:#d3dfe1;--alas:#eef4f4;--merah:#a5271f;--tajuk:"Saira Condensed","Arial Narrow",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--alas);color:var(--dakwat);font:500 16px/1.45 Barlow,system-ui,sans-serif}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}button:focus-visible{outline:3px solid var(--jingga);outline-offset:2px}[hidden]{display:none!important}
-header{background:var(--biru);color:#fff;padding:14px 16px}header div{max-width:1040px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}h1{font:800 27px/1 var(--tajuk);margin:0;flex:1 1 110px}header button{min-height:44px;padding:0 14px;border-radius:8px;background:var(--biru2);font-weight:700}
-main{max-width:1040px;margin:auto;padding:16px;display:grid;gap:16px}
+header{position:sticky;top:0;z-index:5;background:var(--biru);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px}header div{max-width:1040px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}h1{font:800 27px/1 var(--tajuk);margin:0;flex:1 1 110px}header button{min-height:44px;padding:0 14px;border-radius:8px;background:var(--biru2);font-weight:700}
+main{max-width:1040px;margin:auto;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 24px);display:grid;gap:16px}
 h2{font:800 23px/1.1 var(--tajuk);margin:0 0 4px;color:var(--biru)}section{background:#fff;border-radius:14px;padding:16px}.k{color:var(--kelabu);font-size:15px;margin:0 0 12px}
 .btn{min-height:50px;padding:0 20px;border-radius:10px;background:var(--jingga);color:var(--dakwat);font:800 20px/1 var(--tajuk)}.btn:disabled{opacity:.5}
 #masuk{max-width:440px;margin:8vh auto;text-align:center;display:grid;gap:14px;justify-items:center}
@@ -22,15 +23,22 @@ h2{font:800 23px/1.1 var(--tajuk);margin:0 0 4px;color:var(--biru)}section{backg
 .gul{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;color:var(--kelabu);font-weight:600;font-size:14px}th,td{padding:9px 12px 9px 0;border-bottom:1px solid var(--garis);white-space:nowrap}.n{text-align:right;font-variant-numeric:tabular-nums}td.nm{font-weight:700;white-space:normal;min-width:130px;overflow-wrap:anywhere}
 .padam{color:var(--merah);font-weight:700;min-height:44px;padding:0 8px;text-decoration:underline;text-underline-offset:3px}.lagi{margin-top:12px;min-height:44px;font-weight:700;color:var(--biru2);text-decoration:underline;text-underline-offset:3px}
 .ralat{background:#fbe3df;color:var(--merah);border-radius:10px;padding:10px 14px;margin:0}
-@media(max-width:760px){.petak{grid-template-columns:1fr 1fr}.petak .kini{grid-column:1/-1}.dua{grid-template-columns:1fr}.tar span:nth-child(odd){visibility:hidden}}
+.bor{display:grid;gap:10px;width:100%;text-align:left}.bor label{display:grid;gap:4px;font-weight:600}.bor input{font:inherit;min-height:48px;padding:0 14px;border:2px solid #8ba0a6;border-radius:10px;background:#fff;color:var(--dakwat);width:100%}.bor input:focus{outline:3px solid var(--jingga);outline-offset:1px}.btn.dua2{background:var(--biru2);color:#fff}
+#pasang p{margin:0 0 10px}#pasang ol{margin:0;padding-left:22px}#kini2{margin:0;font-size:14px;color:var(--kelabu);text-align:right}.baik{color:#0c6b3f;font-weight:700;margin:8px 0 0}
+@media(max-width:760px){#isi thead{display:none}#isi .gul{overflow:visible}#player,#papan{display:grid;gap:10px}#player tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;background:var(--alas);border-radius:12px;padding:12px;cursor:pointer}#player td,#papan td{border:0;padding:0;white-space:normal;text-align:left;font-weight:600;line-height:1.25;overflow-wrap:anywhere}#player td[data-l]::before{content:attr(data-l);display:block;font-weight:500;font-size:13px;color:var(--kelabu)}#player td.nm{grid-column:span 2;font-size:17px}#player td.akh{text-align:right;font-size:14px}#player td.main{color:#0c6b3f;font-weight:700}#player tr:not(.buka) td.lbh{display:none}#papan tr{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;background:var(--alas);border-radius:12px;padding:4px 4px 4px 12px}#papan td:nth-child(2){display:none}h1{font-size:21px;white-space:nowrap}header div{flex-wrap:nowrap;gap:8px}header button{padding:0 11px;font-size:15px}.petak div{padding:12px 14px}.petak{grid-template-columns:1fr 1fr}.petak .kini{grid-column:1/-1}.dua{grid-template-columns:1fr}.tar span:nth-child(odd){visibility:hidden}}
 </style>
 </head>
 <body>
 <header><div><h1>Urus Jom Repair!</h1><button id="segar" hidden>Segarkan</button><button id="keluar" hidden>Log keluar</button></div></header>
 <main>
- <section id="masuk"><h2>Untuk tuan punya game</h2><p class="k" style="margin:0">Log masuk dengan akaun Google yang kau guna untuk Firebase.</p><button class="btn" id="google" disabled>Log masuk dengan Google</button></section>
+ <section id="masuk"><h2>Untuk tuan punya game</h2><p class="k" style="margin:0">Log masuk dengan akaun Google yang kau guna untuk Firebase.</p><button class="btn" id="google" disabled>Log masuk dengan Google</button>
+  <button class="lagi" id="gunaE" style="margin:0">Guna emel dan kata laluan</button>
+  <form class="bor" id="fE" hidden><label>Emel Google kau<input id="eE" type="email" autocomplete="username" required></label><label>Kata laluan untuk halaman ni<input id="eK" type="password" autocomplete="current-password" required></label><button class="btn dua2" id="eB">Log masuk</button><p class="k" style="margin:0">Ni bukan kata laluan Google. Kau tetapkan sendiri dalam halaman ni masa buka guna Safari atau Chrome.</p></form>
+ </section>
+ <section id="pasang" hidden><h2>Letak di Home Screen</h2><div id="pasangI"></div></section>
  <p class="ralat" id="ralat" hidden></p>
  <div id="isi" hidden style="display:grid;gap:16px">
+  <p id="kini2" aria-live="polite"></p>
   <div class="petak"><div class="kini"><span>Tengah main sekarang</span><b id="pK">0</b></div><div><span>Jumlah player</span><b id="pJ">0</b></div><div><span>Main hari ini</span><b id="pH">0</b></div><div><span>Main dalam 7 hari</span><b id="pM">0</b></div><div><span>Purata masa main</span><b id="pP">0</b></div></div>
   <div class="dua">
    <section><h2>Player setiap hari</h2><p class="k">14 hari terakhir. Tekan bar untuk tengok berapa yang baru.</p><div class="carta" id="carta"></div><div class="tar" id="tar"></div><p id="petua" aria-live="polite"></p></section>
@@ -38,9 +46,10 @@ h2{font:800 23px/1.1 var(--tajuk);margin:0 0 4px;color:var(--biru)}section{backg
   </div>
   <section><h2>Player terbaru</h2><p class="k">Ikut kali terakhir main. "Tengah main" bermaksud game dia hantar data dalam 6 minit lepas.</p><div class="gul"><table><thead><tr><th>Kedai</th><th>Akhir main</th><th>Tahap</th><th class="n">Hari</th><th class="n">Bintang</th><th class="n">Jualan</th><th class="n">Duit</th><th class="n">Hutang</th><th class="n">Dibaiki</th><th class="n">Masa main</th><th class="n">Buka</th><th>Guna</th><th>Versi</th></tr></thead><tbody id="player"></tbody></table></div><button class="lagi" id="lagi" hidden>Muat lagi</button></section>
   <section><h2>Papan juara</h2><p class="k">Buang nama yang tak elok. Kedai tu tak boleh masuk papan lagi lepas dibuang.</p><div class="gul"><table><thead><tr><th>Kedai</th><th>Tahap</th><th class="n">Jualan</th><th></th></tr></thead><tbody id="papan"></tbody></table></div></section>
+  <section id="kunciS"><h2>Kata laluan untuk app iPhone</h2><p class="k">Login Google selalu tersangkut dalam app Home Screen iPhone. Tetapkan kata laluan di sini sekali, lepas tu guna dalam app.</p><form class="bor" id="fK" style="max-width:440px"><input id="kE" type="email" autocomplete="username" readonly aria-label="Emel"><label>Kata laluan baru, sekurangnya 10 huruf<input id="kK" type="password" autocomplete="new-password" minlength="10" required></label><button class="btn dua2" id="kB">Simpan kata laluan</button></form><p id="kR" aria-live="polite" class="baik"></p></section>
  </div>
 </main>
-<script src="firebase-urus-13.5.1.js"></script>
-<script src="urus.js"></script>
+<script src="firebase-urus-13.5.1.js?v=2"></script>
+<script src="urus.js?v=2"></script>
 </body>
 </html>

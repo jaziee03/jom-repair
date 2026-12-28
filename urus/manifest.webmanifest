@@ -1,0 +1,32 @@
+{
+ "id": "./",
+ "name": "Urus Jom Repair!",
+ "short_name": "Urus Jom",
+ "description": "Tengok player Jom Repair!",
+ "lang": "ms",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#115563",
+ "theme_color": "#115563",
+ "icons": [
+  {
+   "src": "urus-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "urus-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "urus-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
