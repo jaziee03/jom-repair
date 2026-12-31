@@ -86,7 +86,7 @@ function ekzosM(b,o){/* paip + peredam */const[x,y,z,L,R,a]=o.sil,c=b.gr?'#c9ced
 function kaki(b,x,y,z=.18){for(const s of[-1,1]){b.sil(.013,.013,.1,GETAH,'d',[x-.04,y-.02,s*z],[PI/2,0,0],12);b.sil(.011,.011,.08,GETAH,'d',[x-.4,y+.05,s*(z-.02)],[PI/2,0,0],12)}b.paip([[x+.06,y+.02,-z+.04],[x+.15,y-.0,-z+.02],[x+.16,y,-z-.02]],.0065,BESI,'m',10,7);b.paip([[x+.02,y,z-.04],[x+.13,y-.03,z-.01],[x+.14,y-.03,z+.03]],.0065,BESI,'m',10,7)}
 function tongkat(b,x=-.05){b.bhg('tongkat',()=>{b.paip([[x,.22,-.1],[x-.07,.02,-.2]],.009,HITAM,'d',4,8);b.kotak(.05,.01,.04,HITAM,'d',[x-.075,.008,-.2])})}
 const oren=(b,x,y,z,s=[1,.8,1.1],r=.024)=>b.bola(r,'#f08a12','g',[x,y,z],s,16);
-function ekor(b,x,y,w,r=0){b.tanda('ekor',[x,y,0]);b.plat(bulat4(w,.05,.02),.045,'#b0151d','g',[x,y,0],[0,PI/2,r],{b:.01});b.plat(bulat4(w*.7,.024,.01),.012,'#e8434b','g',[x-.022,y,0],[0,PI/2,r],{b:.003})}
+function ekor(b,x,y,w,r=0){b.tanda('ekor',[x,y,0]);b.push([x,y,0],[0,0,r]);b.plat(bulat4(w,.05,.02),.045,'#b0151d','g',null,[0,PI/2,0],{b:.01});b.plat(bulat4(w*.7,.024,.01),.012,'#e8434b','g',[-.022,0,0],[0,PI/2,0],{b:.003});b.pop()}
 function lengan(b,x0,y0,x1,y1,z,c='#26282c'){for(const s of[-1,1])b.plat([[x0,y0-.028],[x0,y0+.03],[x1-.01,y1+.022],[x1-.045,y1],[x1-.01,y1-.022]],.026,c,'m',[0,0,s*z],null,{b:.006})}
 
 const RANGKA={
