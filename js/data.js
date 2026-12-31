@@ -2,7 +2,7 @@
    Nama motor semuanya rekaan. Kod, saiz dan piawaian (C7HSA, 428, YTZ5S, JASO MA2...) ikut jenis yang ada di pasaran.
    Harga ialah harga borong anggaran dalam RM. */
 
-const VER='1.3',BINA='1.3.3';
+const VER='1.4',BINA='1.4';
 const MOTOR={
  k100:{n:'Kancil 100',j:'Kapcai klasik, 97cc karburetor',lv:1,rangka:'kapcai',enjin:'kecil',warna:['#b3171f','#1d4fa3','#1b1c20','#0f6b45']},
  a110:{n:'Angin 110 Fi',j:'Kapcai, 110cc fuel injection',lv:1,rangka:'kapcai',enjin:'kecil',disk:1,sport:1,warna:['#1d5fc4','#c4232a','#dfe1e4','#25272c']},
@@ -201,6 +201,13 @@ const PEKERJA=[
  {id:'raju',lv:5,n:'Raju',r:'mek',g:65,s:2.2,o:{k:'#7a4c31',s:'#3b3f46',t:'botak',c:'#8f8f8f',tua:1,mis:1,muda:0}},
 ];
 
+/* cuaca harian: s barang yang laku, m kadar pelanggan, b sanggup bayar, gl gelap langit (0..1) */
+const CUACA=[
+ {id:'cerah',n:'Cerah',d:'Cuaca elok, ramai orang keluar.',m:1.08,gl:0,p:.36},
+ {id:'panas',n:'Panas terik',d:'Enjin cepat panas. Minyak hitam, plug, bateri dan air filter laku.',s:{oil:2.6,plug:2.2,bateri:2.2,airfil:1.8},gl:0,panas:1,p:.22},
+ {id:'mendung',n:'Mendung',d:'Orang tunggu hujan dulu, pelanggan kurang sikit.',m:.93,gl:.5,p:.18},
+ {id:'hujan',n:'Hujan',d:'Ramai cari tayar, tiub, brek dan rantai.',s:{tayar:3,tiub:2.6,shoe:2.6,padf:2.6,rantai:1.7},m:.86,gl:1,hujan:1,p:.17},
+ {id:'ribut',n:'Ribut petir',d:'Jalan sepi, tapi yang datang memang terdesak dan bayar lebih.',s:{tayar:3,mentol:3,bateri:2.2,cermin:2.2,tiub:2},m:.62,b:1.15,gl:1,hujan:1,ribut:1,p:.07}];
 const ACARA=[
  {t:'Hujan lebat hari ni',d:'Ramai cari tayar dan brek.',s:{tayar:4,shoe:3,padf:3},m:.85,hujan:1},
  {t:'Konvoi lalu depan kedai',d:'Pelanggan lebih ramai dari biasa.',m:1.45},

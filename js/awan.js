@@ -48,10 +48,17 @@ function bersihSimpan(s){if(!s||typeof s!=='object'||s.v!==2)return null;const o
   o.pm=Array.isArray(s.pm)?s.pm.filter(q=>q&&mt(q.m)).slice(0,3).map(q=>({m:q.m,w:wr(q.w),h:bl(q.h,0,1e6,100)})):[];return o};
  const tp=Object.hasOwn(TEMPAT,s.cw?.i||'')?s.cw.i:'asal';kedai(s,o,tp);if(s.cw&&typeof s.cw==='object'){const L={};for(const id of Object.keys(TEMPAT))if(id!==tp&&s.cw.L&&Object.hasOwn(s.cw.L,id)&&s.cw.L[id])L[id]=kedai(s.cw.L[id],kedaiBaru(),id);if(tp==='asal'||L.asal)o.cw={i:tp,L};else return null}
  o.nama=String(s.nama||'').replace(/[<>&"'`]/g,'').slice(0,24).trim()||'Jom Repair!';o.hari=bl(s.hari,1,1e5,1);o.duit=bul2(n(s.duit,-1e7,1e9,300));o.lt=peta(s.lt,idPk,0,20);
- for(const k of['jual','plg','baiki'])o.jum[k]=n(s.jum?.[k],0,1e9,0);for(const k of['gb','md','bunyi','suasana'])o[k]=s[k]?1:0;o.md=1;o.mak=s.mak?1:0;o.neg=bl(s.neg,0,3,0);o.kc=n(s.kc,0,1e5,0);o.pl=n(s.pl,0,1e5,0);o.tip=9;o.rd=4;o.rv=n(s.rv,0,1,.6);o.gt=bl(s.gt,0,1e4,0);o.th=peta(s.th,k=>/^[2-5]$/.test(k),1,1e5);
+ for(const k of['jual','plg','baiki','lm'])o.jum[k]=n(s.jum?.[k],0,1e9,0);for(const k of['gb','md','bunyi','suasana'])o[k]=s[k]?1:0;o.md=1;o.mak=s.mak?1:0;o.neg=bl(s.neg,0,3,0);o.kc=n(s.kc,0,1e5,0);o.pl=n(s.pl,0,1e5,0);o.tip=9;o.rd=4;o.rv=n(s.rv,0,1,.6);o.gt=bl(s.gt,0,1e4,0);o.th=peta(s.th,k=>/^[2-5]$/.test(k),1,1e5);
  o.nv=s.nv===VER?VER:'';o.lh=s.lh?1:0;o.kl=peta(s.kl,mt,0,1e6);o.bg=peta(s.bg,k=>LENCANA.some(l=>l.id===k),0,1e5);for(const k of['vp','pjs','kms'])o[k]=bl(s[k],0,1e6,0);if(s.cwt)o.cwt=bl(s.cwt,1,1e5,1);if(s.evn)o.evn=bl(s.evn,1,1e5,1);if(s.ev&&Object.hasOwn(MUSIM,s.ev.id||''))o.ev={id:s.ev.id,a:bl(s.ev.a,1,1e5,1),z:hadkan(bl(s.ev.z,1,1e5,1),1,bl(s.ev.a,1,1e5,1)+3)};
  if(s.pj&&mt(s.pj.m)&&Array.isArray(s.pj.k)){const p=s.pj,k=p.k.filter(t=>jn(t)&&skuMotor(t,p.m)).slice(0,8);if(k.length)o.pj={m:p.m,a:wr(p.a),k,h:bl(p.h,0,1e5,100),i:bl(p.i,0,k.length,0),q:n(p.q,0,8,0),w:p.w?wr(p.w):null,lv:bl(p.lv,1,5,2),h1:n(p.h1,1,2,1),d:bl(p.d,0,1e5,0),n:bl(p.n,0,9,0)};if(o.pj?.w)o.pj.i=k.length}
  o.ht={};for(const k of Object.keys(HUTANG)){const h=s.ht?.[k];if(h&&n(h.b,.01,1e7,0))o.ht[k]={b:bul2(n(h.b,0,1e7,0)),a:Math.ceil(n(h.a,1,1e7,h.b)),h:HUTANG[k].h,l:bl(h.l,0,1e4,0)}}
+ /* 1.4: motor lumba, cuaca, cabaran dan kotak hadiah */
+ if(o.pj&&(s.pj.tj==='lumba'||s.pj.tj==='jual'))o.pj.tj=s.pj.tj;
+ o.rl=Array.isArray(s.rl)?s.rl.filter(q=>q&&Object.hasOwn(SPEK,q.m)).slice(0,3).map(q=>{const p={};for(const k of Object.keys(PERF))if(q.p&&q.p[k])p[k]=bl(q.p[k],0,3,0);const r={m:q.m,w:wr(q.w),p,g:bl(q.g,0,2,1),mn:bl(q.mn,0,1e6,0),q:n(q.q,0,8,1)};if(typeof q.bs==='number'&&isFinite(q.bs))r.bs=hadkan(q.bs,3,60);return r}):[];
+ o.lw=bl(s.lw,0,KELAS.length,0);if(s.rld)o.rld=bl(s.rld,1,1e5,1);o.rln=bl(s.rln,0,9,0);
+ if(s.cu&&typeof s.cu==='object')o.cu={d:bl(s.cu.d,1,1e5,1),i:bl(s.cu.i,0,CUACA.length-1,0),e:bl(s.cu.e,0,CUACA.length-1,0)};
+ if(s.cm&&typeof s.cm==='object'){const a={};for(const k of Object.keys(KIRA))a[k]=n(s.cm.a?.[k],0,1e9,0);o.cm={w:bl(s.cm.w,0,1e7,0),lv:bl(s.cm.lv,1,5,1),a,g:Array.isArray(s.cm.g)?[...new Set(s.cm.g)].filter(x=>[0,1,2,3].includes(x)):[]}}
+ o.td=Array.isArray(s.td)?s.td.filter(x=>x&&typeof x.k==='string'&&/^[a-z0-9:]{1,40}$/i.test(x.k)).slice(-40).map(x=>({k:x.k,n:String(x.n||'Hadiah').replace(/[<>&"'`]/g,'').slice(0,80),h:bl(x.h,0,1e5,0)})):[];
  if(s.tutup)o.hari++;return o}
 
 /* ---------- skrin ---------- */

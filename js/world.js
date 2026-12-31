@@ -204,8 +204,8 @@ function latarBaiki(g,sd){const lv=G.lv,z=-sd*1.55,ry=sd>0?0:PI,F=W.F,b=new B(.8
  for(let i=0;i<3;i++){b.push([-.95,.09+i*.12,.42],[PI/2,0,0],CM);tayar3(b,28,10,0);b.pop()}b.pop();const m=new T3.Mesh(b.build(),BDUNIA);m.receiveShadow=true;m.castShadow=lv>1;P.push(m);g.add(...P)}
 function keSkrin(x,y,z,cam=W.cam){_v.set(x,y,z).project(cam);return[(_v.x+1)/2*W.w,(1-_v.y)/2*W.h,_v.z<1]}
 function cahaya(j,hujan){/* j: 0 pagi .. 1 petang */const s=Math.sin(Math.min(1,Math.max(0,j*.86+.1))*PI),p=Math.max(0,(j-.72)/.28),L=W.matahari;const a=-1.05+j*2.2;L.position.set(Math.sin(a)*26,10+s*20,16).add(L.target.position);
- L.color.copy(lin('#fff1d6')).lerp(lin('#ff9a52'),p*.85);L.intensity=(1.95-p*.95)*(hujan?.32:1);W.hemi.intensity=(.3-p*.06)*(hujan?1.2:1);W.malam.intensity=p*(punya('lampu')?6.5:2.2);if(W.sinarM)W.sinarM.material.opacity=.12+p*.85;if(W.tkp)for(const m of W.tkp)if(m)m.emissiveIntensity=p*.95;
- const A=hujan?lin('#8a99a3'):lin('#4f9fd6').lerp(lin('#7a6aa0'),p),Z=hujan?lin('#c3ccd1'):lin('#d8ecf4').lerp(lin('#ffbe85'),p);W.langit.material.uniforms.a.value.copy(A);W.langit.material.uniforms.b.value.copy(Z);W.S.fog.color.copy(Z)}
+ L.color.copy(lin('#fff1d6')).lerp(lin('#ff9a52'),p*.85);hujan=+hujan||0;L.intensity=(1.95-p*.95)*(1-.68*hujan)*(1+.1*(W.kilat||0));W.hemi.intensity=(.3-p*.06)*(1+.2*hujan)+(W.kilat||0)*2.4;W.malam.intensity=p*(punya('lampu')?6.5:2.2);if(W.sinarM)W.sinarM.material.opacity=.12+p*.85;if(W.tkp)for(const m of W.tkp)if(m)m.emissiveIntensity=p*.95;
+ const A=lin('#4f9fd6').lerp(lin('#7a6aa0'),p).lerp(lin('#8a99a3'),hujan),Z=lin('#d8ecf4').lerp(lin('#ffbe85'),p).lerp(lin('#c3ccd1'),hujan);W.langit.material.uniforms.a.value.copy(A);W.langit.material.uniforms.b.value.copy(Z);W.S.fog.color.copy(Z)}
 function lukis(){const R=W.R;if(W.mod==='dunia'){kiraKamera();R.render(W.S,W.cam)}else if(W.mod==='lihat'){W.vg.rotation.set(W.vr.x,W.vr.y,0,'XYZ');R.render(W.V,W.vcam)}else{R.render(W.F,W.fcam)}}
 
 /* thumbnail: lukis di sudut kanvas utama lalu salin */
